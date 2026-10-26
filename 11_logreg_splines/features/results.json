@@ -1,0 +1,9 @@
+{
+  "model": "LogReg-splines[features.parquet]",
+  "cv_auc": 0.74699,
+  "fold_auc_mean": 0.74706,
+  "fold_auc_std": 0.00802,
+  "minutes": 8.4,
+  "features": "features.parquet",
+  "n_features": 290
+}
