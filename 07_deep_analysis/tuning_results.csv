@@ -1,0 +1,13 @@
+experiment,cv_auc
+noise: 15 leaves ff.3 seed=1,0.75009
+noise: 15 leaves ff.3 seed=2,0.75011
+noise: 15 leaves ff.3 seed=3,0.75021
+v1 4 leaves,0.75171
+v1 7 leaves ff.3,0.75126
+v1 15 leaves ff.2,0.75062
+v1 15 leaves ff.15,0.75012
+v1 15 leaves min_child 300,0.75077
+v1 15 leaves l2=20,0.75073
+v1 15 leaves lr.01,0.75084
+v1 15 leaves path_smooth 50,0.75069
+v1+ordered 15 leaves ff.3,0.75001

@@ -1,0 +1,4 @@
+variant,n_features,seed42,seed1,mean
+v1,290,0.75167,0.75123,0.75145
+v3 (v1 + consistent lab flags),307,0.75138,0.75094,0.75116
+v3 minus source-flag counts,305,0.75123,0.75105,0.75114

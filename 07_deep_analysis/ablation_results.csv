@@ -1,0 +1,7 @@
+experiment,cv_auc
+v1 features (290),0.74857
+v2 features (389),0.74554
+v2 + target encoding  [REFERENCE],0.74594
+drop labs (111 cols),0.74022
+drop vitals (57 cols),0.74532
+drop medications (37 cols),0.74524

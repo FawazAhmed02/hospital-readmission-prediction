@@ -1,0 +1,8 @@
+experiment,cv_auc
+2 leaves,0.75129
+2 leaves + min_child300 l2=20,0.75132
+3 leaves,0.75169
+3 leaves + min_child300 l2=20,0.75165
+4 leaves,0.75171
+4 leaves + min_child300 l2=20,0.75179
+4 leaves seed=7 (noise check),0.75161

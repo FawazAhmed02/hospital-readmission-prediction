@@ -1,0 +1,15 @@
+experiment,cv_auc
+v1 baseline,0.74857
+v1 + icd_82_flags (82),0.74794
+v1 + primary_icd_cat (1),0.74659
+v1 + dx_secondary_n (1),0.74732
+v1 + ordered_flags (6),0.74884
+v1 + lastlab_abnormal (11),0.74856
+v1 + dc24_vitals+unstable (21),0.74731
+v1 + med_changes (4),0.74741
+v1 + care_path (5),0.74768
+v1 + prior_extra (4),0.74825
+v1 + LACE+HOSPITAL (2),0.74787
+v1 + target encoding,0.7483
+v1 params: 7 leaves lr .02,0.75055
+v1 params: 15 leaves lr .02 ff .3,0.75088

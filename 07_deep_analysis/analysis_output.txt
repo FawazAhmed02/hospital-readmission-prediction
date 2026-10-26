@@ -1,0 +1,184 @@
+
+=============== 1. JOIN COVERAGE (do child-table ids match index ids?) ===============
+diagnoses            rows matched raw=1.0000 normalised=1.0000 | share of stays covered=1.000
+procedures           rows matched raw=1.0000 normalised=1.0000 | share of stays covered=0.171
+lab_results          rows matched raw=1.0000 normalised=1.0000 | share of stays covered=1.000
+vitals               rows matched raw=1.0000 normalised=1.0000 | share of stays covered=1.000
+medications          rows matched raw=1.0000 normalised=1.0000 | share of stays covered=0.980
+unit_transfers       rows matched raw=1.0000 normalised=1.0000 | share of stays covered=1.000
+discharge_planning   rows matched raw=1.0000 normalised=1.0000 | share of stays covered=0.889
+
+=============== 2. DUPLICATE ROWS ===============
+diagnoses            exact duplicate rows: 0.0020
+lab_results          exact duplicate rows: 0.0020
+vitals               exact duplicate rows: 0.0010
+medications          exact duplicate rows: 0.0020
+unit_transfers       exact duplicate rows: 0.0000
+prior_utilization    exact duplicate rows: 0.0018
+
+=============== 3. TRAIN vs TEST SHIFT ===============
+set     test  train
+admit              
+2019   0.221  0.221
+2020   0.228  0.221
+2021   0.219  0.223
+2022   0.220  0.223
+2023   0.112  0.111
+set           test  train
+hospital_id              
+H001         0.030  0.031
+H002         0.012  0.011
+H003         0.048  0.047
+H004         0.030  0.032
+H005         0.007  0.006
+H006         0.070  0.070
+H007         0.031  0.030
+H008         0.030  0.030
+
+=============== 4. ADVERSARIAL VALIDATION (can a model tell train from test?) ===============
+adversarial AUC (0.5 = no shift): 0.5014
+
+=============== 5. TARGET RATE OVER TIME (train) ===============
+                n    rate
+admit_year               
+2019        17019  0.1015
+2020        17038  0.1015
+2021        17196  0.0987
+2022        17157  0.0999
+2023         8565  0.1036
+
+=============== 6. MISSINGNESS AS SIGNAL (single-feature AUC of is-missing flag) ===============
+                     col  miss_rate  y_if_missing  y_if_present   lift
+            unit_hrs_ICU      0.950        0.0967        0.1780 0.0813
+             lab_Bnp_min      0.877        0.0931        0.1554 0.0623
+            lab_Bnp_mean      0.877        0.0931        0.1554 0.0623
+             lab_Bnp_max      0.877        0.0931        0.1554 0.0623
+               lab_Bnp_n      0.877        0.0931        0.1554 0.0623
+           lab_Bnp_delta      0.877        0.0931        0.1554 0.0623
+            lab_Bnp_last      0.877        0.0931        0.1554 0.0623
+           lab_Bnp_first      0.877        0.0931        0.1554 0.0623
+prior_days_since_last_IP      0.707        0.0827        0.1445 0.0618
+           lab_Lactate_n      0.903        0.0949        0.1550 0.0601
+         lab_Lactate_min      0.903        0.0949        0.1550 0.0601
+         lab_Lactate_max      0.903        0.0949        0.1550 0.0601
+       lab_Lactate_delta      0.903        0.0949        0.1550 0.0601
+        lab_Lactate_mean      0.903        0.0949        0.1550 0.0601
+       lab_Lactate_first      0.903        0.0949        0.1550 0.0601
+        lab_Lactate_last      0.903        0.0949        0.1550 0.0601
+prior_days_since_last_ED      0.534        0.0750        0.1302 0.0552
+                 dx3_E11      0.021        0.0477        0.1019 0.0542
+                 dx3_L89      0.021        0.0477        0.1019 0.0542
+                 dx3_N18      0.021        0.0477        0.1019 0.0542
+
+=============== 7. GROUP EFFECTS: is there real signal in high-cardinality ids? ===============
+attending_id   groups=1000 (>=30 rows: 772) median size=62 sd of group rate=0.0413 vs noise sd≈0.0350
+hospital_id    groups=40 (>=30 rows: 40) median size=1524 sd of group rate=0.0217 vs noise sd≈0.0084
+zip3           groups=150 (>=30 rows: 150) median size=492 sd of group rate=0.0264 vs noise sd≈0.0135
+
+=============== 8. CLEANING CHECKS (after features.py) ===============
+lab_Albumin_mean       {'count': 28821.0, 'mean': 3.51, 'std': 0.64, 'min': 1.0, '1%': 1.97, '50%': 3.5, '99%': 4.9, 'max': 5.4}
+lab_Creatinine_mean    {'count': 66541.0, 'mean': 1.44, 'std': 1.0, 'min': 0.36, '1%': 0.5, '50%': 1.17, '99%': 5.46, 'max': 19.0}
+lab_Glucose_mean       {'count': 58987.0, 'mean': 147.57, 'std': 55.07, 'min': 30.0, '1%': 69.0, '50%': 135.0, '99%': 320.0, 'max': 1460.0}
+lab_Hemoglobin_mean    {'count': 65686.0, 'mean': 12.14, 'std': 1.85, 'min': 4.2, '1%': 7.75, '50%': 12.2, '99%': 16.4, 'max': 18.5}
+lab_Sodium_mean        {'count': 66362.0, 'mean': 137.81, 'std': 2.97, 'min': 124.0, '1%': 131.0, '50%': 138.0, '99%': 144.5, 'max': 149.0}
+vit_TEMP_mean          {'count': 76870.0, 'mean': 36.89, 'std': 0.31, 'min': 35.6, '1%': 36.17, '50%': 36.9, '99%': 37.6, 'max': 38.23}
+vit_SPO2_min           {'count': 76864.0, 'mean': 95.04, 'std': 2.07, 'min': 86.0, '1%': 90.0, '50%': 95.0, '99%': 99.0, 'max': 100.0}
+los_days               {'count': 76975.0, 'mean': 3.64, 'std': 2.5, 'min': 0.4, '1%': 0.69, '50%': 3.01, '99%': 12.61, 'max': 35.37}
+age                    {'count': 76848.0, 'mean': 64.67, 'std': 16.35, 'min': 18.0, '1%': 23.0, '50%': 67.0, '99%': 96.0, 'max': 98.0}
+ICD match after fix: 1.0
+unmatched after fix (top): {}
+distinct ICD codes: 82
+
+=============== 9. SINGLE-FEATURE AUC (top 30 numeric) ===============
+             feature    auc dir
+lab_Creatinine_first 0.6573   +
+  lab_Creatinine_max 0.6554   +
+           dx_unique 0.6520   +
+        dx_chronic_n 0.6518   +
+                dx_n 0.6517   +
+ lab_Creatinine_mean 0.6506   +
+  lab_Creatinine_min 0.6434   +
+                 age 0.6433   +
+ lab_Creatinine_last 0.6424   +
+           lab_abn_H 0.6382   +
+        vit_SPO2_min 0.6318   -
+     prior_same_hosp 0.6298   +
+       vit_SPO2_mean 0.6283   -
+       lab_Wbc_first 0.6235   +
+lab_Hemoglobin_first 0.6234   -
+       lab_Bun_first 0.6234   +
+         lab_Wbc_max 0.6233   +
+  lab_Hemoglobin_min 0.6230   -
+         lab_Bun_max 0.6219   +
+ lab_Hemoglobin_mean 0.6193   -
+        lab_Bun_mean 0.6180   +
+       prior_alld_OP 0.6168   +
+      lab_Sodium_min 0.6163   -
+    lab_Sodium_first 0.6155   -
+         lab_n_total 0.6153   +
+        lab_Wbc_mean 0.6146   +
+          vit_RR_max 0.6145   +
+   lab_Glucose_first 0.6141   +
+ lab_Hemoglobin_last 0.6141   -
+  lab_Hemoglobin_max 0.6139   -
+
+=============== 10. CATEGORICAL TARGET RATES ===============
+
+-- discharge_disposition
+                             mean   size
+discharge_disposition                  
+Home                      0.0868  58841
+NA                        0.0976   1353
+Inpatient Rehab           0.1060    302
+Home with Home Health     0.1122  10743
+Hospice                   0.1265    166
+Other Facility            0.1333    195
+Left AMA                  0.1942    139
+Skilled Nursing Facility  0.2299   5236
+
+-- admission_source
+                           mean   size
+admission_source                     
+Clinic Referral         0.0386   1582
+Physician Referral      0.0419   3820
+NA                      0.0941   4645
+Transfer from Hospital  0.0989   5276
+Transfer from SNF       0.0995   4652
+Emergency Room          0.1072  57000
+
+-- service_line
+                 mean   size
+service_line               
+Orthopedics   0.0524   4252
+Surgery       0.0595   7678
+Neurology     0.0761   3036
+Medicine      0.0922  40106
+Oncology      0.1100   2190
+Pulmonology   0.1414   6791
+Cardiology    0.1506  12922
+
+-- insurance_type
+                   mean   size
+insurance_type               
+Commercial      0.0671  22141
+Other           0.0682   4078
+NA              0.0942  13328
+Self-Pay        0.0959   1606
+Medicaid        0.1136   6726
+Medicare        0.1312  29096
+
+-- primary_chapter
+                        mean   size
+primary_chapter                   
+Injury               0.0475   1389
+Musculoskeletal      0.0548   2863
+Digestive            0.0607  12423
+Symptoms/signs       0.0637  16746
+Nervous system       0.0756   2234
+Neoplasms            0.1100   2190
+Skin                 0.1169   2250
+Infectious diseases  0.1277   2177
+Genitourinary        0.1296   3395
+Respiratory          0.1306  10484
+Endocrine/metabolic  0.1328   7100
+Circulatory          0.1463  13724
