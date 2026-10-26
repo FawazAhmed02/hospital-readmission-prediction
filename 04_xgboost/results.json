@@ -1,0 +1,7 @@
+{
+  "model": "XGBoost",
+  "cv_auc": 0.74802,
+  "fold_auc_mean": 0.74801,
+  "fold_auc_std": 0.00723,
+  "minutes": 6.87
+}

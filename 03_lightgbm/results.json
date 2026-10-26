@@ -1,0 +1,7 @@
+{
+  "model": "LightGBM",
+  "cv_auc": 0.74881,
+  "fold_auc_mean": 0.74899,
+  "fold_auc_std": 0.00596,
+  "minutes": 3.15
+}
