@@ -1,0 +1,9 @@
+{
+  "model": "XGBoost-shallow",
+  "cv_auc": 0.75145,
+  "fold_auc_mean": 0.75156,
+  "fold_auc_std": 0.00606,
+  "minutes": 4.86,
+  "features": "features.parquet",
+  "n_features": 290
+}
