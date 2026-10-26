@@ -1,0 +1,247 @@
+
+==================== TARGET ====================
+readmit_30d
+0    0.899253
+1    0.100747
+Name: proportion, dtype: float64
+
+==================== index_encounters shape=(109787, 12) ====================
+missing %:
+ encounter_id              0.0
+patient_id                0.0
+hospital_id               0.0
+admit_dt                  0.0
+discharge_dt              0.0
+admission_type            1.0
+admission_source          2.0
+service_line              0.0
+discharge_disposition     0.7
+attending_id              0.0
+attending_specialty      46.4
+admit_weight_kg          87.0
+dtype: float64
+
+-- hospital_id: {'H032': 7758, 'H006': 7674, 'H023': 7663, 'H012': 5183, 'H003': 5155, 'H014': 5133, 'H024': 5131, 'H019': 5033, 'H021': 3483, 'H004': 3403, 'H040': 3398, 'H031': 3394, 'H001': 3379, 'H030': 3379, 'H007': 3326, 'H008': 3313, 'H025': 3258, 'H020': 2225, 'H017': 2211, 'H027': 2165, 'H010': 2157, 'H038': 2143, 'H013': 2130, 'H035': 2094, 'H033': 1287, 'H011': 1282, 'H002': 1272, 'H022': 1261, 'H015': 1261, 'H034': 1254, 'H039': 1237, 'H016': 1228, 'H018': 719, 'H029': 709, 'H005': 704, 'H026': 704, 'H009': 698, 'H036': 671, 'H037': 671, 'H028': 641}
+
+-- admission_type: {'Emergency': 82507, 'Urgent': 14510, 'Elective': 7856, 'Not Available': 3209, nan: 1080, 'Trauma': 625}
+
+-- admission_source: {'Emergency Room': 81347, 'Transfer from Hospital': 7519, 'Transfer from SNF': 6676, 'Physician Referral': 5422, 'Not Available': 4351, 'Clinic Referral': 2250, nan: 2222}
+
+-- service_line: {'Medicine': 57103, 'Cardiology': 18534, 'Surgery': 10859, 'Pulmonology': 9818, 'Orthopedics': 6007, 'Neurology': 4381, 'Oncology': 3085}
+
+-- discharge_disposition: {'Home': 83777, 'Home with Home Health': 15467, 'Skilled Nursing Facility': 7472, 'Not Mapped': 1174, nan: 753, 'Inpatient Rehab': 443, 'Other Facility': 260, 'Hospice': 245, 'Left AMA': 196}
+
+-- attending_specialty: {nan: 50891, 'InternalMedicine': 16293, 'Hospitalist': 11513, 'Cardiology': 7005, 'Surgery-General': 5219, 'Family/GeneralPractice': 4545, 'Pulmonology': 3179, 'Emergency/Trauma': 3128, 'Orthopedics': 3035, 'Neurology': 1527, 'Nephrology': 1507, 'Oncology': 1049, 'Surgery-Colorectal': 896}
+
+-- admit_weight_kg:  {'count': 14262.0, 'mean': 81.36, 'std': 19.28, 'min': 38.0, '25%': 68.2, '50%': 81.1, '75%': 94.5, 'max': 173.6}
+
+==================== patients shape=(109787, 9) ====================
+missing %:
+ patient_id            0.0
+birth_year            0.0
+sex                   0.0
+race_ethnicity        1.5
+language              7.1
+marital_status        9.0
+insurance_type       17.2
+zip3                  4.0
+deprivation_index     4.7
+dtype: float64
+
+-- birth_year:  {'count': 109787.0, 'mean': 1955.93, 'std': 16.49, 'min': 1900.0, '25%': 1944.0, '50%': 1954.0, '75%': 1966.0, 'max': 2005.0}
+
+-- sex: {'F': 59130, 'M': 50601, 'U': 56}
+
+-- race_ethnicity: {'White': 62927, 'Black': 19740, 'Hispanic': 14791, 'Asian': 4253, 'Other': 3153, 'Unknown': 2140, nan: 1680, '?': 1103}
+
+-- language: {'English': 89868, 'Spanish': 8129, nan: 7781, 'Other': 4009}
+
+-- marital_status: {'Married': 42174, 'Divorced': 23760, 'Single': 19735, 'Widowed': 14220, nan: 9898}
+
+-- insurance_type: {'Medicare': 40448, 'Commercial': 30499, nan: 18887, 'Medicaid': 9380, 'Other': 5624, 'Self-pay': 2231, 'MEDICARE': 1214, 'COMMERCIAL': 950, 'MEDICAID': 285, 'OTHER': 193, 'SELF-PAY': 76}
+
+-- zip3:  {'count': 105409.0, 'mean': 550.67, 'std': 253.34, 'min': 119.0, '25%': 333.0, '50%': 527.0, '75%': 760.0, 'max': 987.0}
+
+-- deprivation_index:  {'count': 104652.0, 'mean': 49.95, 'std': 17.66, 'min': 0.0, '25%': 37.8, '50%': 49.9, '75%': 62.0, 'max': 100.0}
+
+==================== hospitals shape=(40, 5) ====================
+missing %:
+ hospital_id      0.0
+bed_size         5.0
+teaching_flag    0.0
+urban_rural      0.0
+ownership        0.0
+dtype: float64
+
+-- hospital_id: {'H001': 1, 'H002': 1, 'H003': 1, 'H004': 1, 'H005': 1, 'H006': 1, 'H007': 1, 'H008': 1, 'H009': 1, 'H010': 1, 'H011': 1, 'H012': 1, 'H013': 1, 'H014': 1, 'H015': 1, 'H016': 1, 'H017': 1, 'H018': 1, 'H019': 1, 'H020': 1, 'H021': 1, 'H022': 1, 'H023': 1, 'H024': 1, 'H025': 1, 'H026': 1, 'H027': 1, 'H028': 1, 'H029': 1, 'H030': 1, 'H031': 1, 'H032': 1, 'H033': 1, 'H034': 1, 'H035': 1, 'H036': 1, 'H037': 1, 'H038': 1, 'H039': 1, 'H040': 1}
+
+-- bed_size:  {'count': 38.0, 'mean': 311.58, 'std': 221.61, 'min': 80.0, '25%': 150.0, '50%': 250.0, '75%': 400.0, 'max': 900.0}
+
+-- teaching_flag:  {'count': 40.0, 'mean': 0.3, 'std': 0.46, 'min': 0.0, '25%': 0.0, '50%': 0.0, '75%': 1.0, 'max': 1.0}
+
+-- urban_rural: {'Urban': 20, 'Suburban': 12, 'Rural': 8}
+
+-- ownership: {'Nonprofit': 29, 'For-profit': 6, 'Government': 5}
+
+==================== discharge_planning shape=(97552, 5) ====================
+missing %:
+ encounter_id                0.0
+followup_scheduled_days    41.8
+home_health_referral        0.0
+med_reconciliation_done     5.0
+education_done              7.8
+dtype: float64
+
+-- followup_scheduled_days:  {'count': 56819.0, 'mean': 10.92, 'std': 6.66, 'min': 1.0, '25%': 6.0, '50%': 10.0, '75%': 14.0, 'max': 45.0}
+
+-- home_health_referral: {'N': 80195, 'Y': 17357}
+
+-- med_reconciliation_done:  {'count': 92706.0, 'mean': 0.71, 'std': 0.45, 'min': 0.0, '25%': 0.0, '50%': 1.0, '75%': 1.0, 'max': 1.0}
+
+-- education_done: {'Yes': 72631, 'No': 17315, nan: 7606}
+
+==================== procedures shape=(19547, 4) ====================
+missing %:
+ encounter_id    0.0
+code            0.0
+code_type       0.0
+proc_dt         0.0
+dtype: float64
+
+-- code:  {'count': 19547.0, 'mean': 46147.32, 'std': 21622.4, 'min': 19303.0, '25%': 27447.0, '50%': 44120.0, '75%': 47562.0, 'max': 93458.0}
+
+-- code_type: {'CPT': 17238, 'CPT-4': 2309}
+
+==================== DIAGNOSES ====================
+present_on_admission
+Y      385800
+N       30240
+NaN     30022
+U        2968
+W        2946
+Name: count, dtype: int64
+codes not in lookup (raw): 0.27481768943483725
+icd10_code
+E669       6984
+Z794       3951
+F329       3913
+J449       3521
+I2510      3279
+E785       2925
+W19XXXA    2853
+K5900      2828
+Z720       2827
+M109       2823
+K219       2822
+Z9119      2812
+Z79899     2788
+R410       2787
+L8990      2784
+G8929      2783
+E876       2779
+F17210     2771
+E039       2752
+G4733      2734
+Name: count, dtype: int64
+
+==================== LABS: units per lab ====================
+                       count     mean      std  ...     50%      75%       max
+lab_name   unit                                 ...                           
+Albumin    g/L       18308.0    35.09     7.83  ...   35.00    39.00    400.00
+           g/dL      37277.0     3.52     0.92  ...    3.50     4.00     47.00
+           NaN        1640.0    13.36    15.02  ...    3.90    30.00     52.00
+Bnp        pg/mL     18474.0  1053.34  1149.65  ...  687.00  1427.00  34230.00
+           NaN         561.0   941.65   990.48  ...  648.00  1290.00   5000.00
+Bun        mg/dL    186041.0    24.15    14.28  ...   21.00    28.00    550.00
+           NaN        5849.0    24.41    14.47  ...   21.00    28.00    320.00
+Creatinine mg/dL    168327.0     1.43     0.97  ...    1.18     1.59     51.20
+           umol/L    42578.0   127.20    83.19  ...  105.00   141.00   2530.00
+           NaN        6362.0    27.55    65.37  ...    1.36     3.07    980.00
+Glucose    mg/dL    232432.0   149.86    62.75  ...  137.00   177.00   2950.00
+           mmol/L    29666.0     8.31     3.42  ...    7.60     9.80    122.00
+           NaN        8220.0   132.84    74.55  ...  129.00   169.00   1710.00
+Hba1C      %         17015.0     7.25     1.59  ...    7.40     7.90     86.00
+           NaN         573.0     7.25     0.97  ...    7.50     7.90      9.40
+Hemoglobin g/L       62388.0   121.16    31.36  ...  121.00   133.00   1650.00
+           g/dL     128567.0    12.13     3.05  ...   12.10    13.30    183.00
+           NaN        5863.0    47.60    53.23  ...   13.30   107.00    960.00
+Inr        ratio     16108.0     1.43     0.66  ...    1.15     1.91     25.50
+           NaN         491.0     1.44     0.58  ...    1.15     2.02      3.23
+Lactate    mmol/L    34697.0     2.72     1.71  ...    2.40     3.40     94.00
+           NaN        1079.0     2.67     1.52  ...    2.30     3.30     12.40
+Potassium  mmol/L   197183.0     4.29     0.98  ...    4.20     4.60     59.00
+           NaN        6145.0     4.30     1.07  ...    4.30     4.60     55.00
+Sodium     mmol/L   210019.0   138.46    29.07  ...  138.00   140.00   1450.00
+           NaN        6649.0   139.17    40.49  ...  138.00   140.00   1440.00
+Troponin_I ng/mL     33098.0     0.11     0.31  ...    0.03     0.06     10.45
+           NaN         984.0     0.12     0.35  ...    0.03     0.06      7.69
+Wbc        10^3/uL  186498.0    10.77     5.73  ...    9.60    12.90    303.00
+           NaN        5691.0    10.82     7.70  ...    9.50    12.80    284.00
+
+[30 rows x 8 columns]
+abnormal_flag
+N      810520
+H      369660
+NaN    353212
+L      135391
+Name: count, dtype: int64
+
+==================== VITALS: value ranges per type ====================
+               count   mean   std   min    1%    50%    99%    max
+vital_type                                                        
+DBP         377723.0   79.2  11.8  28.0  52.0   79.0  107.0  130.0
+HR          377607.0   80.2  13.8  29.0  51.0   80.0  111.0  300.0
+RR          377833.0   18.0   2.8   7.0  12.0   18.0   25.0   32.0
+SBP         377926.0  128.8  16.7  57.0  90.0  129.0  168.0  210.0
+SPO2        378181.0   95.7   3.0   0.0  91.0   96.0  100.0  100.0
+TEMP        378097.0   47.7  23.4  35.2  36.1   37.0   99.4  101.1
+
+==================== MEDICATIONS ====================
+drug_class
+ACE_ARB              55504
+ANTICOAGULANT        44949
+ANALGESIC            44541
+ANTIPLATELET         30973
+STATIN               30455
+INSULIN              30120
+BETA_BLOCKER         27993
+CCB                  26734
+LOOP_DIURETIC        21849
+ANTIEMETIC           18619
+ANTIBIOTIC           16263
+PPI                  14798
+OPIOID               13942
+ANTIDIABETIC_ORAL    13220
+SSRI                 11600
+SUPPLEMENT           10010
+BRONCHODILATOR        9709
+THYROID               7641
+CORTICOSTEROID        7419
+ELECTROLYTE           5059
+BENZODIAZEPINE        4160
+ANTIPSYCHOTIC         1720
+Name: count, dtype: int64
+route
+PO     327931
+IV      54850
+SC      54788
+INH      9709
+Name: count, dtype: int64
+continued_at_discharge
+1.0    262633
+0.0    166667
+NaN     17978
+Name: count, dtype: int64
+
+==================== UNIT TRANSFERS / PRIOR UTILIZATION ====================
+unit
+WARD        110310
+ED           86548
+STEPDOWN      8113
+ICU           6126
+Name: count, dtype: int64
+visit_type
+OP    596401
+ED     76908
+IP     40753
+Name: count, dtype: int64
