@@ -1,0 +1,9 @@
+{
+  "model": "CatBoost-tuned",
+  "cv_auc": 0.74697,
+  "fold_auc_mean": 0.74708,
+  "fold_auc_std": 0.0054,
+  "minutes": 5.1,
+  "features": "features.parquet",
+  "n_features": 290
+}
