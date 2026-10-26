@@ -1,0 +1,7 @@
+{
+  "model": "CatBoost",
+  "cv_auc": 0.74622,
+  "fold_auc_mean": 0.74635,
+  "fold_auc_std": 0.00549,
+  "minutes": 11.34
+}

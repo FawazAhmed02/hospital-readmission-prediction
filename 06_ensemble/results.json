@@ -1,0 +1,4 @@
+{
+  "model": "RankBlend(01_logistic_regression+03_lightgbm+04_xgboost+05_catboost)",
+  "cv_auc": 0.75157
+}
