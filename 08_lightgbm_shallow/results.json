@@ -1,0 +1,9 @@
+{
+  "model": "LightGBM-shallow-5seed",
+  "cv_auc": 0.7517,
+  "fold_auc_mean": 0.7518,
+  "fold_auc_std": 0.00628,
+  "minutes": 5.47,
+  "features": "features.parquet",
+  "n_features": 290
+}
