@@ -1,0 +1,7 @@
+{
+  "model": "LogisticRegression",
+  "cv_auc": 0.74627,
+  "fold_auc_mean": 0.74633,
+  "fold_auc_std": 0.00698,
+  "minutes": 4.51
+}
