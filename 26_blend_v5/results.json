@@ -1,0 +1,16 @@
+{
+  "members": {
+    "LGB10": "23_lightgbm_variants/tenfold",
+    "XGB10": "24_tenfold/xgb",
+    "EBM10": "24_tenfold/ebm",
+    "MLP10": "24_tenfold/mlp"
+  },
+  "single": {
+    "LGB10": 0.75224,
+    "XGB10": 0.75201,
+    "EBM10": 0.75137,
+    "MLP10": 0.74254
+  },
+  "model": "Blend v5 (equal rank average, all 10-fold)",
+  "cv_auc": 0.75351
+}
