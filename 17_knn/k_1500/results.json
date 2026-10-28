@@ -1,0 +1,9 @@
+{
+  "model": "KNN(k=1500, PCA40)",
+  "cv_auc": 0.71535,
+  "fold_auc_mean": 0.71558,
+  "fold_auc_std": 0.00572,
+  "minutes": 1.33,
+  "features": "features.parquet",
+  "n_features": 290
+}
