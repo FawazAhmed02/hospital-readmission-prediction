@@ -1,0 +1,9 @@
+{
+  "model": "xgb_d2_cs50[foldseed 7]",
+  "cv_auc": 0.75083,
+  "fold_auc_mean": 0.75107,
+  "fold_auc_std": 0.00769,
+  "minutes": 2.76,
+  "features": "features.parquet",
+  "n_features": 290
+}

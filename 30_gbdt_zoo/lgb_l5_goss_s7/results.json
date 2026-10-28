@@ -1,0 +1,9 @@
+{
+  "model": "lgb_l5_goss[foldseed 7]",
+  "cv_auc": 0.75083,
+  "fold_auc_mean": 0.7509,
+  "fold_auc_std": 0.00705,
+  "minutes": 0.57,
+  "features": "features.parquet",
+  "n_features": 290
+}

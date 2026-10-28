@@ -1,0 +1,9 @@
+{
+  "model": "lgb_l4_extratrees[foldseed 42]",
+  "cv_auc": 0.75114,
+  "fold_auc_mean": 0.75122,
+  "fold_auc_std": 0.00626,
+  "minutes": 0.58,
+  "features": "features.parquet",
+  "n_features": 290
+}

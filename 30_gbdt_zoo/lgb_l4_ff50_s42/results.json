@@ -1,0 +1,9 @@
+{
+  "model": "lgb_l4_ff50[foldseed 42]",
+  "cv_auc": 0.75106,
+  "fold_auc_mean": 0.75117,
+  "fold_auc_std": 0.0064,
+  "minutes": 2.13,
+  "features": "features.parquet",
+  "n_features": 290
+}

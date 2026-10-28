@@ -1,0 +1,9 @@
+{
+  "model": "lgb_l3_ff20[foldseed 7]",
+  "cv_auc": 0.75148,
+  "fold_auc_mean": 0.75158,
+  "fold_auc_std": 0.00748,
+  "minutes": 0.61,
+  "features": "features.parquet",
+  "n_features": 290
+}

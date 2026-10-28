@@ -1,0 +1,9 @@
+{
+  "model": "xgb_d3_slow[foldseed 42]",
+  "cv_auc": 0.75087,
+  "fold_auc_mean": 0.75097,
+  "fold_auc_std": 0.00647,
+  "minutes": 2.89,
+  "features": "features.parquet",
+  "n_features": 290
+}
