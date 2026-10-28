@@ -1,0 +1,9 @@
+{
+  "model": "LGB-10fold-foldseed2026",
+  "cv_auc": 0.75125,
+  "fold_auc_mean": 0.75131,
+  "fold_auc_std": 0.01089,
+  "minutes": 4.95,
+  "features": "features.parquet",
+  "n_features": 290
+}

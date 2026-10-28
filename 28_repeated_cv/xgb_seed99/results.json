@@ -1,0 +1,9 @@
+{
+  "model": "XGB-10fold-foldseed99",
+  "cv_auc": 0.75141,
+  "fold_auc_mean": 0.7515,
+  "fold_auc_std": 0.00716,
+  "minutes": 305.57,
+  "features": "features.parquet",
+  "n_features": 290
+}

@@ -1,0 +1,9 @@
+{
+  "model": "EBM-10fold-foldseed2026",
+  "cv_auc": 0.75095,
+  "fold_auc_mean": 0.75099,
+  "fold_auc_std": 0.00956,
+  "minutes": 19.27,
+  "features": "features.parquet",
+  "n_features": 290
+}
