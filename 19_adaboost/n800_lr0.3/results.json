@@ -1,0 +1,9 @@
+{
+  "model": "AdaBoost(stumps, n=800, lr=0.3)",
+  "cv_auc": 0.74073,
+  "fold_auc_mean": 0.74227,
+  "fold_auc_std": 0.0055,
+  "minutes": 131.52,
+  "features": "features.parquet",
+  "n_features": 290
+}
