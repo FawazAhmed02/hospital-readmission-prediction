@@ -1,0 +1,9 @@
+{
+  "model": "MLP-10fold",
+  "cv_auc": 0.74254,
+  "fold_auc_mean": 0.74285,
+  "fold_auc_std": 0.01105,
+  "minutes": 7.21,
+  "features": "features.parquet",
+  "n_features": 290
+}

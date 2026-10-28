@@ -1,0 +1,9 @@
+{
+  "model": "XGBoost-shallow-10fold",
+  "cv_auc": 0.75201,
+  "fold_auc_mean": 0.75217,
+  "fold_auc_std": 0.00954,
+  "minutes": 7.35,
+  "features": "features.parquet",
+  "n_features": 290
+}

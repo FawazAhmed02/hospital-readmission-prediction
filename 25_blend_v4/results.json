@@ -1,0 +1,17 @@
+{
+  "single": {
+    "LGB10": 0.75224,
+    "EBM10": 0.75137,
+    "XGB5": 0.75125,
+    "LGB5": 0.7516,
+    "EBM5": 0.75031,
+    "MLP": 0.73972
+  },
+  "notebook blend (LGB5+XGB5+EBM5)": 0.75226,
+  "LGB10+XGB5+EBM10": 0.75287,
+  "LGB10+EBM10": 0.75297,
+  "LGB10+XGB5+EBM10+MLP": 0.75293,
+  "LGB10+XGB5+EBM10+MLP(half)": 0.75319,
+  "LGB10+EBM10+MLP(half)": 0.75312,
+  "best": "LGB10+XGB5+EBM10+MLP(half)"
+}

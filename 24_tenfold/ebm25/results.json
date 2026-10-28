@@ -1,0 +1,9 @@
+{
+  "model": "EBM-8bags-25inter-10fold",
+  "cv_auc": 0.75086,
+  "fold_auc_mean": 0.75084,
+  "fold_auc_std": 0.00975,
+  "minutes": 14.28,
+  "features": "features.parquet",
+  "n_features": 290
+}
