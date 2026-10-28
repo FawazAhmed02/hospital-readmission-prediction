@@ -1,0 +1,24 @@
+{
+  "per_model_per_split": {
+    "lgb_seed42": 0.75224,
+    "xgb_seed42": 0.75201,
+    "ebm_seed42": 0.75137,
+    "lgb_seed7": 0.75165,
+    "xgb_seed7": 0.75166,
+    "ebm_seed7": 0.7512,
+    "lgb_seed2026": 0.75125,
+    "xgb_seed2026": 0.75096,
+    "ebm_seed2026": 0.75095
+  },
+  "blend_per_split": {
+    "42": 0.75306,
+    "7": 0.75272,
+    "2026": 0.75223
+  },
+  "lgb_mean_over_splits": 0.75171,
+  "xgb_mean_over_splits": 0.75154,
+  "ebm_mean_over_splits": 0.75117,
+  "blend_mean_over_splits": 0.75267,
+  "model": "Blend LGB+XGB+EBM, 3x repeated 10-fold",
+  "cv_auc": 0.75267
+}
