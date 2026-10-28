@@ -1,0 +1,9 @@
+{
+  "model": "EBM[all feats]",
+  "cv_auc": 0.7501,
+  "fold_auc_mean": 0.75016,
+  "fold_auc_std": 0.00652,
+  "minutes": 155.4,
+  "features": "features.parquet",
+  "n_features": 290
+}
