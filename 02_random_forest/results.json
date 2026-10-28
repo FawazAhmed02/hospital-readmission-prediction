@@ -1,0 +1,9 @@
+{
+  "model": "RandomForest",
+  "cv_auc": 0.72945,
+  "fold_auc_mean": 0.72954,
+  "fold_auc_std": 0.00478,
+  "minutes": 4.48,
+  "features": "features.parquet",
+  "n_features": 290
+}
