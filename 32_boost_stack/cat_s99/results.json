@@ -1,0 +1,9 @@
+{
+  "model": "cat[foldseed 99]",
+  "cv_auc": 0.74699,
+  "fold_auc_mean": 0.74701,
+  "fold_auc_std": 0.00548,
+  "minutes": 58.21,
+  "features": "features.parquet",
+  "n_features": 290
+}

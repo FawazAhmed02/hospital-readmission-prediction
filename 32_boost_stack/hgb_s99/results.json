@@ -1,0 +1,9 @@
+{
+  "model": "hgb[foldseed 99]",
+  "cv_auc": 0.74931,
+  "fold_auc_mean": 0.74929,
+  "fold_auc_std": 0.00526,
+  "minutes": 93.38,
+  "features": "features.parquet",
+  "n_features": 290
+}

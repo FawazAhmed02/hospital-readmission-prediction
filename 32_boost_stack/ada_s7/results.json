@@ -1,0 +1,9 @@
+{
+  "model": "ada[foldseed 7]",
+  "cv_auc": 0.73897,
+  "fold_auc_mean": 0.74015,
+  "fold_auc_std": 0.00686,
+  "minutes": 14.1,
+  "features": "features.parquet",
+  "n_features": 290
+}

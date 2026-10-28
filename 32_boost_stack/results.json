@@ -1,0 +1,67 @@
+{
+  "single": {
+    "42": {
+      "LGB": 0.75224,
+      "XGB": 0.75201,
+      "EBM": 0.75137,
+      "CAT": 0.74678,
+      "HGB": 0.74929,
+      "ADA": 0.73961,
+      "lgb_l3_ff20": 0.75143,
+      "lgb_l4_extratrees": 0.75114,
+      "lgb_l4_ff50": 0.75106,
+      "lgb_l5_goss": 0.75061,
+      "lgb_l7_ff30_reg": 0.75053,
+      "xgb_d3_slow": 0.75087,
+      "xgb_d2_cs50": 0.75089
+    },
+    "7": {
+      "LGB": 0.75165,
+      "XGB": 0.75166,
+      "EBM": 0.7512,
+      "CAT": 0.74721,
+      "HGB": 0.75008,
+      "ADA": 0.73897,
+      "lgb_l3_ff20": 0.75148,
+      "lgb_l4_extratrees": 0.75161,
+      "lgb_l4_ff50": 0.75161,
+      "lgb_l5_goss": 0.75083,
+      "lgb_l7_ff30_reg": 0.75119,
+      "xgb_d3_slow": 0.75127,
+      "xgb_d2_cs50": 0.75083
+    }
+  },
+  "baseline_rankavg_LGB_XGB_EBM": {
+    "42": 0.75306,
+    "7": 0.75272,
+    "mean": 0.75289
+  },
+  "rankavg_all": {
+    "42": 0.75207,
+    "7": 0.75229,
+    "mean": 0.75218
+  },
+  "LGB_meta (boosting) | all boosters": {
+    "42": 0.75223,
+    "7": 0.75224,
+    "mean": 0.75224
+  },
+  "LR_meta (reference) | all boosters": {
+    "42": 0.75264,
+    "7": 0.75259,
+    "mean": 0.75262
+  },
+  "LGB_meta (boosting) | core 6 (LGB,XGB,EBM,CAT,HGB,ADA)": {
+    "42": 0.75264,
+    "7": 0.75207,
+    "mean": 0.75236
+  },
+  "LR_meta (reference) | core 6 (LGB,XGB,EBM,CAT,HGB,ADA)": {
+    "42": 0.75281,
+    "7": 0.75257,
+    "mean": 0.75269
+  },
+  "best_stack": "LR_meta (reference) | core 6 (LGB,XGB,EBM,CAT,HGB,ADA)",
+  "model": "All-boosting stack: LR_meta (reference) | core 6 (LGB,XGB,EBM,CAT,HGB,ADA)",
+  "cv_auc": 0.75269
+}
