@@ -1,0 +1,58 @@
+{
+  "weights": {
+    "LGB-shallow": 0.0,
+    "XGB-shallow": 0.163,
+    "Cat-tuned": 0.307,
+    "LR-splines-v1": 0.0,
+    "LR-splines-v2": 0.202,
+    "LR-day1": 0.308,
+    "EBM": 0.021
+  },
+  "stack_nested_cv_auc": 0.75117,
+  "rankavg_all": {
+    "models": [
+      "LGB-shallow",
+      "XGB-shallow",
+      "Cat-tuned",
+      "LR-splines-v1",
+      "LR-splines-v2",
+      "LR-day1",
+      "EBM"
+    ],
+    "cv_auc": 0.7518
+  },
+  "rankavg_LGB+XGB+EBM": {
+    "models": [
+      "LGB-shallow",
+      "XGB-shallow",
+      "EBM"
+    ],
+    "cv_auc": 0.75229
+  },
+  "rankavg_LGB+EBM": {
+    "models": [
+      "LGB-shallow",
+      "EBM"
+    ],
+    "cv_auc": 0.75214
+  },
+  "rankavg_boosters": {
+    "models": [
+      "LGB-shallow",
+      "XGB-shallow",
+      "Cat-tuned"
+    ],
+    "cv_auc": 0.75164
+  },
+  "rankavg_boosters+best_LR+EBM": {
+    "models": [
+      "EBM",
+      "LGB-shallow",
+      "XGB-shallow",
+      "Cat-tuned",
+      "LR-splines-v1"
+    ],
+    "cv_auc": 0.7521
+  },
+  "best_rankavg_subset": "LGB+XGB+EBM"
+}
