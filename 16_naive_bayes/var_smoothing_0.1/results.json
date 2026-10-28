@@ -1,0 +1,9 @@
+{
+  "model": "NaiveBayes(var_smoothing=0.1)",
+  "cv_auc": 0.7007,
+  "fold_auc_mean": 0.70092,
+  "fold_auc_std": 0.00825,
+  "minutes": 1.26,
+  "features": "features.parquet",
+  "n_features": 290
+}
