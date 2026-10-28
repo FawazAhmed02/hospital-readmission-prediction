@@ -1,0 +1,291 @@
+column,source_table,how_created,dtype,missing_pct_train
+hospital_id,index_encounters,"raw id, categorical",categorical,0.0
+admission_type,index_encounters,raw; 'Not Available' -> missing; categorical,categorical,3.9
+admission_source,index_encounters,raw; 'Not Available' -> missing; categorical,categorical,6.0
+service_line,index_encounters,"raw, categorical",categorical,0.0
+discharge_disposition,index_encounters,raw; 'Not Mapped' -> missing; categorical,categorical,1.8
+attending_specialty,index_encounters,raw; missing kept as own category 'NA',categorical,46.2
+admit_weight_kg,index_encounters,"raw (87% missing; kept, plus has_weight flag)",numeric,87.0
+los_days,index_encounters,discharge_dt - admit_dt in days; negative -> missing,numeric,0.0
+admit_year,index_encounters,year of admit_dt,numeric,0.0
+admit_month,index_encounters,month of admit_dt,numeric,0.0
+admit_dow,index_encounters,day of week of admit_dt (0=Mon),numeric,0.0
+admit_hour,index_encounters,hour of admit_dt,numeric,0.0
+discharge_dow,index_encounters,day of week of discharge_dt,numeric,0.0
+discharge_weekend,index_encounters,1 if discharged Sat/Sun,numeric,0.0
+attending_freq,index_encounters,number of TRAINING stays of the attending physician (fit on train only),numeric,0.0
+hospital_freq,index_encounters,number of TRAINING stays at the hospital (fit on train only),numeric,0.0
+sex,patients,raw; 'U' -> missing; categorical,categorical,0.1
+race_ethnicity,patients,raw; '?' and 'Unknown' -> missing; categorical,categorical,4.4
+language,patients,"raw, categorical",categorical,7.0
+marital_status,patients,"raw, categorical",categorical,8.9
+insurance_type,patients,"raw, case-normalised (MEDICARE -> Medicare); categorical",categorical,17.3
+zip3,patients,raw first 3 ZIP digits (numeric),numeric,4.0
+deprivation_index,patients,raw area deprivation score 0-100,numeric,4.7
+zip3_freq,patients,number of TRAINING patients in the same ZIP3 (fit on train only),numeric,0.0
+bed_size,hospitals,raw,numeric,8.4
+teaching_flag,hospitals,raw,numeric,0.0
+urban_rural,hospitals,"raw, categorical",categorical,0.0
+ownership,hospitals,"raw, categorical",categorical,0.0
+age,patients + index_encounters,admit year - birth_year; outside 18-110 -> missing,numeric,0.2
+dx_n,diagnoses,count of diagnosis rows in the stay,numeric,0.0
+dx_unique,diagnoses,count of distinct ICD-10 codes,numeric,0.0
+dx_chronic_n,diagnoses + icd10_lookup,count of diagnoses with chronic_flag=1,numeric,0.0
+dx_poa_n,diagnoses,count of diagnoses NOT present on admission (POA='N'),numeric,0.0
+dx_unmapped,diagnoses + icd10_lookup,count of codes not found in lookup after dot-restoration,numeric,0.0
+dxch_Blood_Neoplasms,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Blood_Neoplasms',numeric,0.0
+dxch_Circulatory,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Circulatory',numeric,0.0
+dxch_Digestive,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Digestive',numeric,0.0
+dxch_Endocrine_metabolic,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Endocrine_metabolic',numeric,0.0
+dxch_External_causes,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'External_causes',numeric,0.0
+dxch_Genitourinary,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Genitourinary',numeric,0.0
+dxch_Health_status_services,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Health_status_services',numeric,0.0
+dxch_Infectious_diseases,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Infectious_diseases',numeric,0.0
+dxch_Injury,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Injury',numeric,0.0
+dxch_Mental_behavioral,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Mental_behavioral',numeric,0.0
+dxch_Musculoskeletal,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Musculoskeletal',numeric,0.0
+dxch_Neoplasms,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Neoplasms',numeric,0.0
+dxch_Nervous_system,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Nervous_system',numeric,0.0
+dxch_Respiratory,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Respiratory',numeric,0.0
+dxch_Skin,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Skin',numeric,0.0
+dxch_Symptoms_signs,diagnoses + icd10_lookup,count of diagnoses in ICD chapter 'Symptoms_signs',numeric,0.0
+dx3_A41,diagnoses,1 if any diagnosis starts with A41 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_C79,diagnoses,1 if any diagnosis starts with C79 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_C80,diagnoses,1 if any diagnosis starts with C80 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_D64,diagnoses,1 if any diagnosis starts with D64 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_E03,diagnoses,1 if any diagnosis starts with E03 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_E11,diagnoses,1 if any diagnosis starts with E11 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_E66,diagnoses,1 if any diagnosis starts with E66 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_E78,diagnoses,1 if any diagnosis starts with E78 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_E87,diagnoses,1 if any diagnosis starts with E87 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_F17,diagnoses,1 if any diagnosis starts with F17 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_F32,diagnoses,1 if any diagnosis starts with F32 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_G47,diagnoses,1 if any diagnosis starts with G47 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_G89,diagnoses,1 if any diagnosis starts with G89 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_I10,diagnoses,1 if any diagnosis starts with I10 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_I21,diagnoses,1 if any diagnosis starts with I21 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_I25,diagnoses,1 if any diagnosis starts with I25 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_I48,diagnoses,1 if any diagnosis starts with I48 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_I50,diagnoses,1 if any diagnosis starts with I50 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_J44,diagnoses,1 if any diagnosis starts with J44 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_J45,diagnoses,1 if any diagnosis starts with J45 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_K21,diagnoses,1 if any diagnosis starts with K21 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_K59,diagnoses,1 if any diagnosis starts with K59 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_K85,diagnoses,1 if any diagnosis starts with K85 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_K92,diagnoses,1 if any diagnosis starts with K92 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_L03,diagnoses,1 if any diagnosis starts with L03 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_L89,diagnoses,1 if any diagnosis starts with L89 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_M10,diagnoses,1 if any diagnosis starts with M10 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_N18,diagnoses,1 if any diagnosis starts with N18 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_N39,diagnoses,1 if any diagnosis starts with N39 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_R06,diagnoses,1 if any diagnosis starts with R06 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_R07,diagnoses,1 if any diagnosis starts with R07 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_R10,diagnoses,1 if any diagnosis starts with R10 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_R41,diagnoses,1 if any diagnosis starts with R41 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_R42,diagnoses,1 if any diagnosis starts with R42 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_R55,diagnoses,1 if any diagnosis starts with R55 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_W19,diagnoses,1 if any diagnosis starts with W19 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_Z72,diagnoses,1 if any diagnosis starts with Z72 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_Z79,diagnoses,1 if any diagnosis starts with Z79 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_Z86,diagnoses,1 if any diagnosis starts with Z86 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+dx3_Z91,diagnoses,1 if any diagnosis starts with Z91 (one of the 40 most common 3-char groups in TRAIN),numeric,2.2
+primary_chapter,diagnoses + icd10_lookup,ICD chapter of the principal (is_primary=1) diagnosis,categorical,0.0
+primary_cat3,diagnoses,first 3 characters of the principal diagnosis code,categorical,0.0
+proc_n,procedures,count of procedures (0 if none),numeric,0.0
+proc_unique,procedures,count of distinct procedure codes,numeric,82.8
+lab_Albumin_mean,lab_results,"Albumin (g/dL, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,62.6
+lab_Bnp_mean,lab_results,"Bnp (pg/mL, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,87.7
+lab_Bun_mean,lab_results,"Bun (mg/dL, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,23.8
+lab_Creatinine_mean,lab_results,"Creatinine (mg/dL, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,13.6
+lab_Glucose_mean,lab_results,"Glucose (mg/dL, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,23.4
+lab_Hba1C_mean,lab_results,"Hba1C (%, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,84.0
+lab_Hemoglobin_mean,lab_results,"Hemoglobin (g/dL, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,14.7
+lab_Inr_mean,lab_results,"Inr (ratio, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,93.8
+lab_Lactate_mean,lab_results,"Lactate (mmol/L, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,90.3
+lab_Potassium_mean,lab_results,"Potassium (mmol/L, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,19.0
+lab_Sodium_mean,lab_results,"Sodium (mmol/L, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,13.8
+lab_Troponin_I_mean,lab_results,"Troponin_I (ng/mL, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,85.6
+lab_Wbc_mean,lab_results,"Wbc (10^3/uL, units harmonised, implausible values fixed/removed): mean of all results in the stay",numeric,17.1
+lab_Albumin_min,lab_results,"Albumin (g/dL, units harmonised, implausible values fixed/removed): minimum result",numeric,62.6
+lab_Bnp_min,lab_results,"Bnp (pg/mL, units harmonised, implausible values fixed/removed): minimum result",numeric,87.7
+lab_Bun_min,lab_results,"Bun (mg/dL, units harmonised, implausible values fixed/removed): minimum result",numeric,23.8
+lab_Creatinine_min,lab_results,"Creatinine (mg/dL, units harmonised, implausible values fixed/removed): minimum result",numeric,13.6
+lab_Glucose_min,lab_results,"Glucose (mg/dL, units harmonised, implausible values fixed/removed): minimum result",numeric,23.4
+lab_Hba1C_min,lab_results,"Hba1C (%, units harmonised, implausible values fixed/removed): minimum result",numeric,84.0
+lab_Hemoglobin_min,lab_results,"Hemoglobin (g/dL, units harmonised, implausible values fixed/removed): minimum result",numeric,14.7
+lab_Inr_min,lab_results,"Inr (ratio, units harmonised, implausible values fixed/removed): minimum result",numeric,93.8
+lab_Lactate_min,lab_results,"Lactate (mmol/L, units harmonised, implausible values fixed/removed): minimum result",numeric,90.3
+lab_Potassium_min,lab_results,"Potassium (mmol/L, units harmonised, implausible values fixed/removed): minimum result",numeric,19.0
+lab_Sodium_min,lab_results,"Sodium (mmol/L, units harmonised, implausible values fixed/removed): minimum result",numeric,13.8
+lab_Troponin_I_min,lab_results,"Troponin_I (ng/mL, units harmonised, implausible values fixed/removed): minimum result",numeric,85.6
+lab_Wbc_min,lab_results,"Wbc (10^3/uL, units harmonised, implausible values fixed/removed): minimum result",numeric,17.1
+lab_Albumin_max,lab_results,"Albumin (g/dL, units harmonised, implausible values fixed/removed): maximum result",numeric,62.6
+lab_Bnp_max,lab_results,"Bnp (pg/mL, units harmonised, implausible values fixed/removed): maximum result",numeric,87.7
+lab_Bun_max,lab_results,"Bun (mg/dL, units harmonised, implausible values fixed/removed): maximum result",numeric,23.8
+lab_Creatinine_max,lab_results,"Creatinine (mg/dL, units harmonised, implausible values fixed/removed): maximum result",numeric,13.6
+lab_Glucose_max,lab_results,"Glucose (mg/dL, units harmonised, implausible values fixed/removed): maximum result",numeric,23.4
+lab_Hba1C_max,lab_results,"Hba1C (%, units harmonised, implausible values fixed/removed): maximum result",numeric,84.0
+lab_Hemoglobin_max,lab_results,"Hemoglobin (g/dL, units harmonised, implausible values fixed/removed): maximum result",numeric,14.7
+lab_Inr_max,lab_results,"Inr (ratio, units harmonised, implausible values fixed/removed): maximum result",numeric,93.8
+lab_Lactate_max,lab_results,"Lactate (mmol/L, units harmonised, implausible values fixed/removed): maximum result",numeric,90.3
+lab_Potassium_max,lab_results,"Potassium (mmol/L, units harmonised, implausible values fixed/removed): maximum result",numeric,19.0
+lab_Sodium_max,lab_results,"Sodium (mmol/L, units harmonised, implausible values fixed/removed): maximum result",numeric,13.8
+lab_Troponin_I_max,lab_results,"Troponin_I (ng/mL, units harmonised, implausible values fixed/removed): maximum result",numeric,85.6
+lab_Wbc_max,lab_results,"Wbc (10^3/uL, units harmonised, implausible values fixed/removed): maximum result",numeric,17.1
+lab_Albumin_last,lab_results,"Albumin (g/dL, units harmonised, implausible values fixed/removed): last result by collection time",numeric,62.6
+lab_Bnp_last,lab_results,"Bnp (pg/mL, units harmonised, implausible values fixed/removed): last result by collection time",numeric,87.7
+lab_Bun_last,lab_results,"Bun (mg/dL, units harmonised, implausible values fixed/removed): last result by collection time",numeric,23.8
+lab_Creatinine_last,lab_results,"Creatinine (mg/dL, units harmonised, implausible values fixed/removed): last result by collection time",numeric,13.6
+lab_Glucose_last,lab_results,"Glucose (mg/dL, units harmonised, implausible values fixed/removed): last result by collection time",numeric,23.4
+lab_Hba1C_last,lab_results,"Hba1C (%, units harmonised, implausible values fixed/removed): last result by collection time",numeric,84.0
+lab_Hemoglobin_last,lab_results,"Hemoglobin (g/dL, units harmonised, implausible values fixed/removed): last result by collection time",numeric,14.7
+lab_Inr_last,lab_results,"Inr (ratio, units harmonised, implausible values fixed/removed): last result by collection time",numeric,93.8
+lab_Lactate_last,lab_results,"Lactate (mmol/L, units harmonised, implausible values fixed/removed): last result by collection time",numeric,90.3
+lab_Potassium_last,lab_results,"Potassium (mmol/L, units harmonised, implausible values fixed/removed): last result by collection time",numeric,19.0
+lab_Sodium_last,lab_results,"Sodium (mmol/L, units harmonised, implausible values fixed/removed): last result by collection time",numeric,13.8
+lab_Troponin_I_last,lab_results,"Troponin_I (ng/mL, units harmonised, implausible values fixed/removed): last result by collection time",numeric,85.6
+lab_Wbc_last,lab_results,"Wbc (10^3/uL, units harmonised, implausible values fixed/removed): last result by collection time",numeric,17.1
+lab_Albumin_first,lab_results,"Albumin (g/dL, units harmonised, implausible values fixed/removed): first result by collection time",numeric,62.6
+lab_Bnp_first,lab_results,"Bnp (pg/mL, units harmonised, implausible values fixed/removed): first result by collection time",numeric,87.7
+lab_Bun_first,lab_results,"Bun (mg/dL, units harmonised, implausible values fixed/removed): first result by collection time",numeric,23.8
+lab_Creatinine_first,lab_results,"Creatinine (mg/dL, units harmonised, implausible values fixed/removed): first result by collection time",numeric,13.6
+lab_Glucose_first,lab_results,"Glucose (mg/dL, units harmonised, implausible values fixed/removed): first result by collection time",numeric,23.4
+lab_Hba1C_first,lab_results,"Hba1C (%, units harmonised, implausible values fixed/removed): first result by collection time",numeric,84.0
+lab_Hemoglobin_first,lab_results,"Hemoglobin (g/dL, units harmonised, implausible values fixed/removed): first result by collection time",numeric,14.7
+lab_Inr_first,lab_results,"Inr (ratio, units harmonised, implausible values fixed/removed): first result by collection time",numeric,93.8
+lab_Lactate_first,lab_results,"Lactate (mmol/L, units harmonised, implausible values fixed/removed): first result by collection time",numeric,90.3
+lab_Potassium_first,lab_results,"Potassium (mmol/L, units harmonised, implausible values fixed/removed): first result by collection time",numeric,19.0
+lab_Sodium_first,lab_results,"Sodium (mmol/L, units harmonised, implausible values fixed/removed): first result by collection time",numeric,13.8
+lab_Troponin_I_first,lab_results,"Troponin_I (ng/mL, units harmonised, implausible values fixed/removed): first result by collection time",numeric,85.6
+lab_Wbc_first,lab_results,"Wbc (10^3/uL, units harmonised, implausible values fixed/removed): first result by collection time",numeric,17.1
+lab_Albumin_n,lab_results,"Albumin (g/dL, units harmonised, implausible values fixed/removed): number of results (count)",numeric,62.6
+lab_Bnp_n,lab_results,"Bnp (pg/mL, units harmonised, implausible values fixed/removed): number of results (count)",numeric,87.7
+lab_Bun_n,lab_results,"Bun (mg/dL, units harmonised, implausible values fixed/removed): number of results (count)",numeric,23.8
+lab_Creatinine_n,lab_results,"Creatinine (mg/dL, units harmonised, implausible values fixed/removed): number of results (count)",numeric,13.6
+lab_Glucose_n,lab_results,"Glucose (mg/dL, units harmonised, implausible values fixed/removed): number of results (count)",numeric,23.4
+lab_Hba1C_n,lab_results,"Hba1C (%, units harmonised, implausible values fixed/removed): number of results (count)",numeric,84.0
+lab_Hemoglobin_n,lab_results,"Hemoglobin (g/dL, units harmonised, implausible values fixed/removed): number of results (count)",numeric,14.7
+lab_Inr_n,lab_results,"Inr (ratio, units harmonised, implausible values fixed/removed): number of results (count)",numeric,93.8
+lab_Lactate_n,lab_results,"Lactate (mmol/L, units harmonised, implausible values fixed/removed): number of results (count)",numeric,90.3
+lab_Potassium_n,lab_results,"Potassium (mmol/L, units harmonised, implausible values fixed/removed): number of results (count)",numeric,19.0
+lab_Sodium_n,lab_results,"Sodium (mmol/L, units harmonised, implausible values fixed/removed): number of results (count)",numeric,13.8
+lab_Troponin_I_n,lab_results,"Troponin_I (ng/mL, units harmonised, implausible values fixed/removed): number of results (count)",numeric,85.6
+lab_Wbc_n,lab_results,"Wbc (10^3/uL, units harmonised, implausible values fixed/removed): number of results (count)",numeric,17.1
+lab_Albumin_delta,lab_results,"Albumin (g/dL, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,62.6
+lab_Creatinine_delta,lab_results,"Creatinine (mg/dL, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,13.6
+lab_Glucose_delta,lab_results,"Glucose (mg/dL, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,23.4
+lab_Hemoglobin_delta,lab_results,"Hemoglobin (g/dL, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,14.7
+lab_Sodium_delta,lab_results,"Sodium (mmol/L, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,13.8
+lab_Potassium_delta,lab_results,"Potassium (mmol/L, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,19.0
+lab_Bun_delta,lab_results,"Bun (mg/dL, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,23.8
+lab_Wbc_delta,lab_results,"Wbc (10^3/uL, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,17.1
+lab_Hba1C_delta,lab_results,"Hba1C (%, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,84.0
+lab_Lactate_delta,lab_results,"Lactate (mmol/L, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,90.3
+lab_Inr_delta,lab_results,"Inr (ratio, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,93.8
+lab_Bnp_delta,lab_results,"Bnp (pg/mL, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,87.7
+lab_Troponin_I_delta,lab_results,"Troponin_I (ng/mL, units harmonised, implausible values fixed/removed): last minus first result (trend during the stay)",numeric,85.6
+lab_n_total,lab_results,total number of lab results,numeric,0.0
+lab_abn_H,lab_results,count of results flagged H (high),numeric,0.0
+lab_abn_L,lab_results,count of results flagged L (low),numeric,0.0
+vit_DBP_mean,vitals,DBP (TEMP converted F->C; SpO2<50 and HR>250 removed): mean,numeric,0.1
+vit_HR_mean,vitals,HR (TEMP converted F->C; SpO2<50 and HR>250 removed): mean,numeric,0.2
+vit_RR_mean,vitals,RR (TEMP converted F->C; SpO2<50 and HR>250 removed): mean,numeric,0.1
+vit_SBP_mean,vitals,SBP (TEMP converted F->C; SpO2<50 and HR>250 removed): mean,numeric,0.1
+vit_SPO2_mean,vitals,SPO2 (TEMP converted F->C; SpO2<50 and HR>250 removed): mean,numeric,0.1
+vit_TEMP_mean,vitals,TEMP (TEMP converted F->C; SpO2<50 and HR>250 removed): mean,numeric,0.1
+vit_DBP_min,vitals,DBP (TEMP converted F->C; SpO2<50 and HR>250 removed): minimum,numeric,0.1
+vit_HR_min,vitals,HR (TEMP converted F->C; SpO2<50 and HR>250 removed): minimum,numeric,0.2
+vit_RR_min,vitals,RR (TEMP converted F->C; SpO2<50 and HR>250 removed): minimum,numeric,0.1
+vit_SBP_min,vitals,SBP (TEMP converted F->C; SpO2<50 and HR>250 removed): minimum,numeric,0.1
+vit_SPO2_min,vitals,SPO2 (TEMP converted F->C; SpO2<50 and HR>250 removed): minimum,numeric,0.1
+vit_TEMP_min,vitals,TEMP (TEMP converted F->C; SpO2<50 and HR>250 removed): minimum,numeric,0.1
+vit_DBP_max,vitals,DBP (TEMP converted F->C; SpO2<50 and HR>250 removed): maximum,numeric,0.1
+vit_HR_max,vitals,HR (TEMP converted F->C; SpO2<50 and HR>250 removed): maximum,numeric,0.2
+vit_RR_max,vitals,RR (TEMP converted F->C; SpO2<50 and HR>250 removed): maximum,numeric,0.1
+vit_SBP_max,vitals,SBP (TEMP converted F->C; SpO2<50 and HR>250 removed): maximum,numeric,0.1
+vit_SPO2_max,vitals,SPO2 (TEMP converted F->C; SpO2<50 and HR>250 removed): maximum,numeric,0.1
+vit_TEMP_max,vitals,TEMP (TEMP converted F->C; SpO2<50 and HR>250 removed): maximum,numeric,0.1
+vit_DBP_std,vitals,DBP (TEMP converted F->C; SpO2<50 and HR>250 removed): standard deviation,numeric,3.9
+vit_HR_std,vitals,HR (TEMP converted F->C; SpO2<50 and HR>250 removed): standard deviation,numeric,3.8
+vit_RR_std,vitals,RR (TEMP converted F->C; SpO2<50 and HR>250 removed): standard deviation,numeric,3.9
+vit_SBP_std,vitals,SBP (TEMP converted F->C; SpO2<50 and HR>250 removed): standard deviation,numeric,3.7
+vit_SPO2_std,vitals,SPO2 (TEMP converted F->C; SpO2<50 and HR>250 removed): standard deviation,numeric,3.8
+vit_TEMP_std,vitals,TEMP (TEMP converted F->C; SpO2<50 and HR>250 removed): standard deviation,numeric,3.7
+vit_DBP_last,vitals,DBP (TEMP converted F->C; SpO2<50 and HR>250 removed): last charted value,numeric,0.1
+vit_HR_last,vitals,HR (TEMP converted F->C; SpO2<50 and HR>250 removed): last charted value,numeric,0.2
+vit_RR_last,vitals,RR (TEMP converted F->C; SpO2<50 and HR>250 removed): last charted value,numeric,0.1
+vit_SBP_last,vitals,SBP (TEMP converted F->C; SpO2<50 and HR>250 removed): last charted value,numeric,0.1
+vit_SPO2_last,vitals,SPO2 (TEMP converted F->C; SpO2<50 and HR>250 removed): last charted value,numeric,0.1
+vit_TEMP_last,vitals,TEMP (TEMP converted F->C; SpO2<50 and HR>250 removed): last charted value,numeric,0.1
+vit_DBP_n,vitals,DBP (TEMP converted F->C; SpO2<50 and HR>250 removed): number of measurements,numeric,0.1
+vit_HR_n,vitals,HR (TEMP converted F->C; SpO2<50 and HR>250 removed): number of measurements,numeric,0.2
+vit_RR_n,vitals,RR (TEMP converted F->C; SpO2<50 and HR>250 removed): number of measurements,numeric,0.1
+vit_SBP_n,vitals,SBP (TEMP converted F->C; SpO2<50 and HR>250 removed): number of measurements,numeric,0.1
+vit_SPO2_n,vitals,SPO2 (TEMP converted F->C; SpO2<50 and HR>250 removed): number of measurements,numeric,0.1
+vit_TEMP_n,vitals,TEMP (TEMP converted F->C; SpO2<50 and HR>250 removed): number of measurements,numeric,0.1
+med_n,medications,count of medication orders,numeric,0.0
+med_unique,medications,count of distinct drug names,numeric,1.9
+med_classes,medications,count of distinct drug classes,numeric,1.9
+med_cont_n,medications,count continued at discharge,numeric,1.9
+med_cont_missing,medications,count with continued_at_discharge missing,numeric,1.9
+medc_ACE_ARB,medications,count of ACE_ARB orders,numeric,1.9
+medc_ANALGESIC,medications,count of ANALGESIC orders,numeric,1.9
+medc_ANTIBIOTIC,medications,count of ANTIBIOTIC orders,numeric,1.9
+medc_ANTICOAGULANT,medications,count of ANTICOAGULANT orders,numeric,1.9
+medc_ANTIDIABETIC_ORAL,medications,count of ANTIDIABETIC_ORAL orders,numeric,1.9
+medc_ANTIEMETIC,medications,count of ANTIEMETIC orders,numeric,1.9
+medc_ANTIPLATELET,medications,count of ANTIPLATELET orders,numeric,1.9
+medc_ANTIPSYCHOTIC,medications,count of ANTIPSYCHOTIC orders,numeric,1.9
+medc_BENZODIAZEPINE,medications,count of BENZODIAZEPINE orders,numeric,1.9
+medc_BETA_BLOCKER,medications,count of BETA_BLOCKER orders,numeric,1.9
+medc_BRONCHODILATOR,medications,count of BRONCHODILATOR orders,numeric,1.9
+medc_CCB,medications,count of CCB orders,numeric,1.9
+medc_CORTICOSTEROID,medications,count of CORTICOSTEROID orders,numeric,1.9
+medc_ELECTROLYTE,medications,count of ELECTROLYTE orders,numeric,1.9
+medc_INSULIN,medications,count of INSULIN orders,numeric,1.9
+medc_LOOP_DIURETIC,medications,count of LOOP_DIURETIC orders,numeric,1.9
+medc_OPIOID,medications,count of OPIOID orders,numeric,1.9
+medc_PPI,medications,count of PPI orders,numeric,1.9
+medc_SSRI,medications,count of SSRI orders,numeric,1.9
+medc_STATIN,medications,count of STATIN orders,numeric,1.9
+medc_SUPPLEMENT,medications,count of SUPPLEMENT orders,numeric,1.9
+medc_THYROID,medications,count of THYROID orders,numeric,1.9
+medr_INH,medications,count of orders with route INH,numeric,1.9
+medr_IV,medications,count of orders with route IV,numeric,1.9
+medr_PO,medications,count of orders with route PO,numeric,1.9
+medr_SC,medications,count of orders with route SC,numeric,1.9
+med_discharge_n,medications,count of medications continued at discharge,numeric,10.1
+med_high_risk_discharge,medications,count of anticoagulant/insulin/opioid/loop diuretic/benzodiazepine continued at discharge,numeric,66.0
+unit_hrs_ED,unit_transfers,total hours in ED (out_dt - in_dt),numeric,21.2
+unit_hrs_ICU,unit_transfers,total hours in ICU (out_dt - in_dt),numeric,95.0
+unit_hrs_STEPDOWN,unit_transfers,total hours in STEPDOWN (out_dt - in_dt),numeric,92.8
+unit_hrs_WARD,unit_transfers,total hours in WARD (out_dt - in_dt),numeric,0.0
+unit_n_transfers,unit_transfers,number of unit stays,numeric,0.0
+unit_icu_flag,unit_transfers,1 if any ICU time,numeric,0.0
+dp_followup_scheduled_days,discharge_planning,raw days to follow-up appointment,numeric,48.4
+dp_home_health_referral,discharge_planning,Y/N -> 1/0,numeric,11.2
+dp_med_reconciliation_done,discharge_planning,raw 1/0,numeric,15.6
+dp_education_done,discharge_planning,Yes/No -> 1/0,numeric,18.1
+dp_followup_missing,discharge_planning,1 if no follow-up days recorded,numeric,11.2
+prior_30d_ED,prior_utilization,count of prior ED visits in last 30 days before admission,numeric,0.0
+prior_30d_IP,prior_utilization,count of prior IP visits in last 30 days before admission,numeric,0.0
+prior_30d_OP,prior_utilization,count of prior OP visits in last 30 days before admission,numeric,0.0
+prior_90d_ED,prior_utilization,count of prior ED visits in last 90 days before admission,numeric,0.0
+prior_90d_IP,prior_utilization,count of prior IP visits in last 90 days before admission,numeric,0.0
+prior_90d_OP,prior_utilization,count of prior OP visits in last 90 days before admission,numeric,0.0
+prior_180d_ED,prior_utilization,count of prior ED visits in last 180 days before admission,numeric,0.0
+prior_180d_IP,prior_utilization,count of prior IP visits in last 180 days before admission,numeric,0.0
+prior_180d_OP,prior_utilization,count of prior OP visits in last 180 days before admission,numeric,0.0
+prior_365d_ED,prior_utilization,count of prior ED visits in last 365 days before admission,numeric,0.0
+prior_365d_IP,prior_utilization,count of prior IP visits in last 365 days before admission,numeric,0.0
+prior_365d_OP,prior_utilization,count of prior OP visits in last 365 days before admission,numeric,0.0
+prior_alld_ED,prior_utilization,count of prior ED visits in all history before admission,numeric,0.0
+prior_alld_IP,prior_utilization,count of prior IP visits in all history before admission,numeric,0.0
+prior_alld_OP,prior_utilization,count of prior OP visits in all history before admission,numeric,0.0
+prior_days_since_last_IP,prior_utilization,days from the most recent prior IP visit to index admission,numeric,70.7
+prior_days_since_last_ED,prior_utilization,days from the most recent prior ED visit to index admission,numeric,53.4
+prior_days_since_last_any,prior_utilization,days from the most recent prior any visit to index admission,numeric,0.5
+prior_same_hosp,prior_utilization,number of prior visits at the same hospital as the index stay,numeric,0.0
+dp_has_plan,discharge_planning,1 if the stay has a discharge-planning row,numeric,0.0
+has_weight,index_encounters,1 if admit_weight_kg recorded,numeric,0.0
+has_attending_specialty,index_encounters,1 if attending_specialty recorded,numeric,0.0
