@@ -1,0 +1,22 @@
+{
+  "single_mean_over_splits": {
+    "LGB": 0.75195,
+    "XGB": 0.75183,
+    "EBM": 0.75129,
+    "lgb_l3_ff20": 0.75145,
+    "lgb_l7_ff30_reg": 0.75086,
+    "lgb_l4_ff50": 0.75133,
+    "lgb_l4_extratrees": 0.75138,
+    "lgb_l5_goss": 0.75072,
+    "xgb_d3_slow": 0.75107,
+    "xgb_d2_cs50": 0.75086
+  },
+  "base_blend": 0.75289,
+  "selected": [
+    "LGB",
+    "XGB",
+    "EBM"
+  ],
+  "cv_auc": 0.75289,
+  "model": "Zoo blend (greedy, 2-split mean)"
+}
