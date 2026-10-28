@@ -1,0 +1,9 @@
+{
+  "model": "LightGBM-shallow-10fold-3seed",
+  "cv_auc": 0.75224,
+  "fold_auc_mean": 0.75233,
+  "fold_auc_std": 0.00982,
+  "minutes": 10.07,
+  "features": "features.parquet",
+  "n_features": 290
+}

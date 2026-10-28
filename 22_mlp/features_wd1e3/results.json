@@ -1,0 +1,9 @@
+{
+  "model": "MLP[256-128 drop0.3 lr0.001 wd0.001 x3seeds]",
+  "cv_auc": 0.73715,
+  "fold_auc_mean": 0.73844,
+  "fold_auc_std": 0.00736,
+  "minutes": 19.51,
+  "features": "features.parquet",
+  "n_features": 290
+}

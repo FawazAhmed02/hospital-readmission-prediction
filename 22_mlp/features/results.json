@@ -1,0 +1,9 @@
+{
+  "model": "MLP[features.parquet]",
+  "cv_auc": 0.73866,
+  "fold_auc_mean": 0.73941,
+  "fold_auc_std": 0.00681,
+  "minutes": 2.91,
+  "features": "features.parquet",
+  "n_features": 290
+}
