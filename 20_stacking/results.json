@@ -1,0 +1,21 @@
+{
+  "base_oof_auc": {
+    "LGB-shallow": 0.7517,
+    "XGB-shallow": 0.75145,
+    "EBM": 0.7501,
+    "Cat-tuned": 0.74697,
+    "LR-splines": 0.74699
+  },
+  "rank_avg_all": 0.7521,
+  "rank_avg_LGB_XGB_EBM": 0.75229,
+  "a_LR_on_logits": 0.75218,
+  "a_meta_weights": {
+    "LGB-shallow": 0.265,
+    "XGB-shallow": 0.252,
+    "EBM": 0.268,
+    "Cat-tuned": 0.055,
+    "LR-splines": 0.092
+  },
+  "b_LR_logits+raw": 0.75232,
+  "c_LGB_logits+raw": 0.75184
+}
