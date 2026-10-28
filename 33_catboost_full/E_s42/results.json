@@ -1,0 +1,9 @@
+{
+  "model": "CatBoost-E(depth=6, lr=0.03, l2=10, ids=True)[foldseed 42]",
+  "cv_auc": 0.74728,
+  "fold_auc_mean": 0.74739,
+  "fold_auc_std": 0.005,
+  "minutes": 2.9,
+  "features": "features.parquet",
+  "n_features": 290
+}

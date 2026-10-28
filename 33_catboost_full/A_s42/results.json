@@ -1,0 +1,9 @@
+{
+  "model": "CatBoost-A(depth=4, lr=0.03, l2=10, ids=False)[foldseed 42]",
+  "cv_auc": 0.74665,
+  "fold_auc_mean": 0.74679,
+  "fold_auc_std": 0.00569,
+  "minutes": 2.32,
+  "features": "features.parquet",
+  "n_features": 290
+}
