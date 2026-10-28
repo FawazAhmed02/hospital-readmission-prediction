@@ -1,0 +1,9 @@
+{
+  "model": "DecisionTree(depth=6)",
+  "cv_auc": 0.6966,
+  "fold_auc_mean": 0.69563,
+  "fold_auc_std": 0.00712,
+  "minutes": 0.58,
+  "features": "features.parquet",
+  "n_features": 290
+}
