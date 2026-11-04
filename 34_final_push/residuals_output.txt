@@ -1,0 +1,238 @@
+overall residual mean -0.00000, n=76975
+
+=== drug_name (we only use class): 51 groups with n>=150; groups with |z|>3: 0 ===
+                           mean  count     std       z
+key                                                   
+insulin glargine         0.0091   8117  0.3398  2.4149
+azithromycin            -0.0127   2831  0.2819 -2.3997
+piperacillin tazobactam  0.0189   1622  0.3248  2.3458
+multivitamin            -0.0057   7067  0.2729 -1.7602
+glipizide                0.0097   3483  0.3300  1.7332
+methylprednisolone      -0.0159   1117  0.3196 -1.6580
+humalog                  0.0132   1440  0.3374  1.4901
+morphine                -0.0069   3420  0.2917 -1.3843
+prilosec                -0.0112   1192  0.2968 -1.3077
+heparin                  0.0044   8360  0.3110  1.2845
+norvasc                 -0.0077   2218  0.2956 -1.2205
+glucophage              -0.0139    663  0.2953 -1.2086
+
+=== drug_name continued at discharge: 44 groups with n>=150; groups with |z|>3: 0 ===
+                      mean  count     std       z
+key                                              
+prilosec           -0.0258    782  0.2809 -2.5679
+insulin glargine    0.0086   6640  0.3402  2.0690
+glipizide           0.0111   2707  0.3306  1.7443
+humalog             0.0247    590  0.3506  1.7116
+potassium chloride -0.0156    696  0.2902 -1.4155
+multivitamin       -0.0055   4813  0.2737 -1.3935
+amlodipine          0.0031  13412  0.2986  1.2163
+albuterol          -0.0050   5129  0.3169 -1.1218
+insulin lispro      0.0055   4481  0.3403  1.0902
+eliquis            -0.0181    282  0.2786 -1.0882
+azithromycin       -0.0096    809  0.2771 -0.9888
+enoxaparin         -0.0059   2007  0.2799 -0.9384
+
+=== drug_name raw spelling (incl. case variants): 116 groups with n>=150; groups with |z|>3: 1 ===
+                      mean  count     std       z
+key                                              
+losartan           -0.0176   2311  0.2675 -3.1676
+morphine           -0.0321    603  0.2645 -2.9779
+methylprednisolone -0.0553    196  0.2762 -2.8019
+LORAZEPAM          -0.0374    215  0.2315 -2.3655
+Azithromycin       -0.0134   2085  0.2820 -2.1745
+ACETAMINOPHEN      -0.0114   2487  0.2625 -2.1703
+azithromycin       -0.0225    510  0.2646 -1.9192
+Multivitamin       -0.0071   5309  0.2709 -1.9054
+ondansetron        -0.0099   2349  0.2609 -1.8353
+Insulin glargine    0.0077   5728  0.3391  1.7107
+INSULIN GLARGINE    0.0222    739  0.3559  1.6930
+atorvastatin       -0.0078   3705  0.2916 -1.6199
+
+=== procedure code (we only count): 15 groups with n>=100; groups with |z|>3: 0 ===
+         mean  count     std       z
+key                                 
+32480 -0.0299    105  0.2326 -1.3156
+92928 -0.0055   1525  0.2931 -0.7278
+92960  0.0153    146  0.2692  0.6877
+44120 -0.0042    955  0.2051 -0.6305
+44140 -0.0102    204  0.2802 -0.5194
+45378  0.0074    228  0.2460  0.4521
+27130 -0.0015   1417  0.2150 -0.2585
+27236 -0.0013   1268  0.2029 -0.2362
+43239  0.0016   1182  0.2582  0.2083
+19303  0.0041    225  0.3055  0.2007
+27447  0.0006   1302  0.2134  0.1089
+36556  0.0009   1311  0.3409  0.0954
+
+=== procedure code_type: 2 groups with n>=150; groups with |z|>3: 0 ===
+         mean  count     std       z
+key                                 
+CPT-4 -0.0050   1575  0.2334 -0.8463
+CPT   -0.0009  11795  0.2477 -0.3859
+
+=== ICD code (any position): 82 groups with n>=150; groups with |z|>3: 1 ===
+           mean  count     std       z
+key                                   
+F0390    0.0387   1552  0.4014  3.8020
+F17210  -0.0065   6365  0.2967 -1.7382
+Z794     0.0059   9130  0.3380  1.6637
+Z8673    0.0095   2406  0.3430  1.3570
+M109    -0.0048   6369  0.2978 -1.2778
+E669    -0.0030  15798  0.2918 -1.2723
+J45909  -0.0045   6374  0.3022 -1.1793
+N189     0.0104   1939  0.3929  1.1698
+I10     -0.0019  32375  0.3008 -1.1522
+I219    -0.0107    945  0.2891 -1.1384
+E039    -0.0038   6392  0.3028 -0.9974
+W19XXXA -0.0037   6411  0.2959 -0.9925
+
+=== ICD code x present_on_admission: 118 groups with n>=150; groups with |z|>3: 1 ===
+             mean  count     std       z
+key                                     
+F0390|Y    0.0357   1456  0.3996  3.4063
+M109|U    -0.0530    165  0.2379 -2.8612
+D649|W    -0.0426    160  0.2496 -2.1571
+F17210|W   0.0606    160  0.3675  2.0842
+F17210|Y  -0.0073   5481  0.2957 -1.8388
+R410|N    -0.0074   4784  0.2937 -1.7452
+Z8673|Y    0.0124   2254  0.3459  1.7053
+W19XXXA|W -0.0356    156  0.2718 -1.6383
+N189|Y     0.0136   1800  0.3934  1.4660
+G4733|N    0.0352    164  0.3080  1.4636
+Z794|Y     0.0053   8514  0.3383  1.4336
+I10|Y     -0.0024  30235  0.3004 -1.4080
+
+=== present_on_admission value (any dx): 4 groups with n>=150; groups with |z|>3: 0 ===
+       mean  count     std       z
+key                               
+U   -0.0100   2080  0.2887 -1.5729
+N   -0.0022  18863  0.2949 -1.0431
+W   -0.0060   2015  0.2991 -0.9016
+Y    0.0000  71995  0.2822  0.0244
+
+=== principal ICD code: 46 groups with n>=150; groups with |z|>3: 0 ===
+          mean  count     std       z
+key                                  
+I219   -0.0107    945  0.2891 -1.1384
+I5033  -0.0052   1865  0.3526 -0.6347
+G459   -0.0052    743  0.2450 -0.5818
+E1165  -0.0041   1595  0.3070 -0.5366
+I213    0.0055    881  0.3066  0.5315
+E1169   0.0044   1501  0.3209  0.5307
+I5023   0.0040   1862  0.3600  0.4744
+I214    0.0041    964  0.3016  0.4230
+E871    0.0041   1236  0.3421  0.4227
+G40909 -0.0034    730  0.2509 -0.3700
+J440   -0.0024   2454  0.3288 -0.3674
+I639   -0.0031    802  0.2495 -0.3527
+
+=== ICD in secondary position 2: 40 groups with n>=150; groups with |z|>3: 0 ===
+          mean  count     std       z
+key                                  
+Z79899 -0.0135   2014  0.2615 -2.3242
+R410   -0.0128   1977  0.2544 -2.2329
+J449    0.0141   2438  0.3305  2.1027
+G8929   0.0130   1983  0.2876  2.0105
+F0390   0.0340    379  0.3824  1.7315
+E1165   0.0141   1252  0.3230  1.5467
+I4820  -0.0181    492  0.2598 -1.5458
+E669   -0.0050   5152  0.2587 -1.3871
+Z720    0.0078   2010  0.2851  1.2316
+I480    0.0180    415  0.3087  1.1907
+E785   -0.0059   1991  0.2624 -1.0003
+E039   -0.0060   1891  0.2706 -0.9688
+
+=== lab x unit (source system): 17 groups with n>=150; groups with |z|>3: 0 ===
+                     mean  count     std       z
+key                                             
+Hemoglobin|g/L    -0.0016  21042  0.2793 -0.8194
+Albumin|g/L       -0.0025   9222  0.3025 -0.7825
+Glucose|mg/dL     -0.0007  51917  0.2854 -0.5235
+Bnp|pg/mL         -0.0017   9262  0.3311 -0.4831
+Glucose|mmol/L     0.0016   6691  0.2982  0.4286
+Hemoglobin|g/dL    0.0005  43837  0.2879  0.3417
+Bun|mg/dL         -0.0004  57929  0.2882 -0.3095
+Lactate|mmol/L    -0.0010   7413  0.3274 -0.2741
+Potassium|mmol/L   0.0003  61667  0.2874  0.2442
+Albumin|g/dL       0.0005  19023  0.3089  0.2372
+Hba1C|%            0.0005  11924  0.3213  0.1632
+Creatinine|umol/L  0.0003  13268  0.2713  0.1447
+
+=== attending_specialty x service_line: 17 groups with n>=300; groups with |z|>3: 0 ===
+                               mean  count     std       z
+key                                                       
+Surgery-Colorectal|Surgery   0.0131    643  0.2530  1.3169
+InternalMedicine|Cardiology -0.0108   1346  0.3072 -1.2892
+Hospitalist|Cardiology      -0.0149    696  0.3160 -1.2440
+InternalMedicine|Neurology  -0.0135    322  0.2278 -1.0612
+Orthopedics|Orthopedics      0.0051   2163  0.2250  1.0587
+Hospitalist|Pulmonology      0.0137    560  0.3323  0.9781
+Neurology|Neurology         -0.0073   1077  0.2466 -0.9701
+Cardiology|Cardiology        0.0031   4921  0.3332  0.6427
+Emergency/Trauma|Medicine   -0.0034   2200  0.2699 -0.5909
+Hospitalist|Medicine        -0.0018   6465  0.2683 -0.5440
+Surgery-General|Surgery      0.0020   3529  0.2300  0.5114
+Nephrology|Medicine          0.0041   1068  0.2834  0.4678
+
+=== hospital x service_line: 66 groups with n>=300; groups with |z|>3: 0 ===
+                    mean  count     std       z
+key                                            
+H021|Cardiology   0.0381    411  0.3748  2.0628
+H006|Surgery     -0.0179    548  0.2205 -1.9009
+H021|Medicine    -0.0132   1182  0.2631 -1.7296
+H003|Cardiology  -0.0189    601  0.2818 -1.6466
+H032|Orthopedics  0.0202    315  0.2250  1.5948
+H006|Medicine     0.0097   2795  0.3209  1.5911
+H019|Surgery      0.0190    320  0.2524  1.3477
+H014|Pulmonology  0.0247    303  0.3212  1.3374
+H024|Pulmonology -0.0231    336  0.3175 -1.3307
+H024|Cardiology   0.0171    633  0.3600  1.1942
+H014|Surgery      0.0129    392  0.2186  1.1712
+H032|Pulmonology -0.0135    496  0.2586 -1.1629
+
+=== discharge_disposition x insurance: 8 groups with n>=100; groups with |z|>3: 0 ===
+                            mean  count     std       z
+key                                                    
+Hospice                  -0.0488    166  0.3027 -2.0796
+Not Mapped               -0.0146    832  0.2615 -1.6086
+Left AMA                  0.0502    139  0.3755  1.5749
+Home with Home Health    -0.0040  10743  0.2940 -1.4229
+Skilled Nursing Facility  0.0043   5236  0.3800  0.8184
+Home                      0.0003  58841  0.2685  0.2973
+Other Facility            0.0035    195  0.3095  0.1576
+Inpatient Rehab          -0.0008    302  0.2885 -0.0462
+
+=== unit path (sequence): 10 groups with n>=100; groups with |z|>3: 0 ===
+                                 mean  count     std       z
+key                                                         
+ED>ICU>WARD>ICU>STEPDOWN>WARD  0.0422    149  0.3714  1.3860
+ED>ICU>STEPDOWN>WARD          -0.0086   1448  0.3408 -0.9594
+ED>ICU>WARD>ICU>WARD           0.0269    146  0.3672  0.8848
+WARD                          -0.0017  14827  0.2495 -0.8276
+ED>ICU>WARD                    0.0037   1428  0.3517  0.3942
+ICU>WARD                      -0.0051    318  0.3151 -0.2900
+ICU>STEPDOWN>WARD             -0.0054    289  0.3269 -0.2809
+ED>WARD                        0.0003  54637  0.2851  0.2332
+STEPDOWN>WARD                 -0.0016    814  0.2548 -0.1753
+ED>STEPDOWN>WARD               0.0005   2848  0.2859  0.0979
+
+prior visits with visit_dt AFTER index admission: 0 rows
+
+=== prior visit type x recency bucket: 24 groups with n>=200; groups with |z|>3: 0 ===
+                    mean  count     std       z
+key                                            
+OP|(7, 14]       -0.0096   3805  0.2847 -2.0746
+ED|(90, 180]      0.0070   6246  0.3334  1.6589
+OP|(90, 180]      0.0026  36994  0.2988  1.6539
+IP|(90, 180]      0.0088   3445  0.3450  1.4954
+IP|(-1, 7]       -0.0267    238  0.3141 -1.3094
+ED|(-1, 7]       -0.0141    514  0.3202 -0.9988
+ED|(180, 365]    -0.0027  12216  0.3189 -0.9234
+ED|(7, 14]        0.0122    496  0.3339  0.8123
+OP|(14, 30]      -0.0016   8657  0.2966 -0.4917
+OP|(30, 60]       0.0011  15470  0.3002  0.4691
+ED|(365, 100000]  0.0010  21501  0.3152  0.4421
+OP|(60, 90]      -0.0011  15180  0.2982 -0.4390
+ED|(60, 90]      -0.0030   2114  0.3307 -0.4178
+ED|(14, 30]       0.0041   1162  0.3398  0.4079
+OP|(-1, 7]       -0.0018   4009  0.2928 -0.3998
