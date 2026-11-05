@@ -1,0 +1,9 @@
+{
+  "model": "MLP-10seeds-10fold-foldseed42",
+  "cv_auc": 0.73931,
+  "fold_auc_mean": 0.73944,
+  "fold_auc_std": 0.01147,
+  "minutes": 5.1,
+  "features": "features.parquet",
+  "n_features": 290
+}
