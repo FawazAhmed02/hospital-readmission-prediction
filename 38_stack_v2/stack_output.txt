@@ -1,0 +1,5 @@
+LR_meta | core 6 + MLP                                  {42: 0.7532, 7: 0.75303, 'mean': np.float64(0.75312)}
+LR_meta | core 6 (no MLP, = #32)                        {42: 0.75281, 7: 0.75257, 'mean': np.float64(0.75269)}
+LR_meta | LGB,XGB,EBM,MLP                               {42: 0.75344, 7: 0.75319, 'mean': np.float64(0.75332)}
+baseline rank-avg LGB+XGB+EBM: {42: 0.75306, 7: 0.75272, 'mean': np.float64(0.75289)} | rank-avg all boosters: {42: 0.75249, 7: 0.75267, 'mean': np.float64(0.75258)}
+BEST: LR_meta | LGB,XGB,EBM,MLP {42: 0.75344, 7: 0.75319, 'mean': np.float64(0.75332)}
