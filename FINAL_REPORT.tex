@@ -1,0 +1,383 @@
+% =====================================================================
+%  Kaggle Challenge 1 report -- 30-day hospital readmission
+%  Compile with pdfLaTeX (Overleaf default). No external files needed.
+%  The full column list is submitted separately as final_columns.csv.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,breaklines=true,frame=single,
+        backgroundcolor=\color{gray!6},rulecolor=\color{gray!40},keepspaces=true,showstringspaces=false}
+
+\title{\vspace{-1.2cm}\textbf{Predicting 30-Day Hospital Readmission from Multi-Table Health Records}\\[2pt]
+\normalsize Kaggle Challenge 1 -- Introduction to Machine Learning, IBA Karachi, Fall 2026}
+\author{Fawaz Ahmed \quad (Kaggle: \code{fawazahmedo2})}
+\date{November 2026\vspace{-0.6cm}}
+
+\begin{document}
+\maketitle
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{P{4.2cm}L}
+\toprule
+Task & Predict the probability of an unplanned readmission within 30 days of discharge (\code{readmit\_30d}); metric ROC-AUC \\
+Data & 12 linked tables; 76{,}975 training and 32{,}812 test stays (one per patient); 10.07\% positives \\
+Final modelling table & 109{,}787 rows (one per \code{encounter\_id}) $\times$ 290 features (275 numeric, 15 categorical) \\
+Final model & Rank-average blend of shallow LightGBM, shallow XGBoost and an Explainable Boosting Machine (weights 1:1:2), each trained with 10-fold CV, repeated on 3 fold splits \\
+Cross-validated AUC & 0.7527 (mean of 3 independent 10-fold splits) \\
+Final leaderboard & Public \textbf{0.74674} (rank 135/244); private \textbf{0.75624} (rank 148/244; winner 0.75914) \\
+Deliverables & This report; notebook \code{readmission\_pipeline.ipynb} (raw CSVs $\rightarrow$ submission); \code{final\_columns.csv} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Problem and data}
+Each row of \code{train.csv} / \code{test.csv} is one index hospital stay; every patient appears once. The target is 1 for an unplanned
+readmission within 30 days. Submissions are probabilities scored by ROC-AUC. All data are synthetic.
+
+\begin{table}[H]
+\centering\small
+\caption{Raw tables (``dup.'' = share of exact duplicate rows).}
+\label{tab:tables}
+\begin{tabular}{lrrll}
+\toprule
+Table & Rows & Cols & Join key & Rows per stay \\
+\midrule
+train / test & 76{,}975 / 32{,}812 & 2 / 1 & \code{encounter\_id} & 1 \\
+index\_encounters & 109{,}787 & 12 & \code{encounter\_id} & 1 \\
+patients / hospitals & 109{,}787 / 40 & 9 / 5 & \code{patient\_id} / \code{hospital\_id} & 1 per patient / hospital \\
+diagnoses (dup.\ 0.2\%) & 451{,}976 & 5 & \code{encounter\_id} & several \\
+procedures & 19{,}547 & 4 & \code{encounter\_id} & 0 or more (17\% of stays) \\
+lab\_results (dup.\ 0.2\%) & 1{,}668{,}783 & 7 & \code{encounter\_id} & many (long format) \\
+vitals (dup.\ 0.1\%) & 2{,}267{,}367 & 4 & \code{encounter\_id} & many (long format) \\
+medications (dup.\ 0.2\%) & 447{,}278 & 7 & \code{encounter\_id} & several \\
+unit\_transfers & 211{,}097 & 4 & \code{encounter\_id} & 1 or more \\
+prior\_utilization (dup.\ 0.18\%) & 714{,}062 & 4 & \code{patient\_id} & many per patient \\
+discharge\_planning & 97{,}552 & 5 & \code{encounter\_id} & 0 or 1 (89\% of stays) \\
+icd10\_lookup & 82 & 4 & \code{icd10\_code} & reference table \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Data pipeline}
+\textbf{Tables used and dropped.} All 12 tables were used. Each table's value was measured by removing its features and re-scoring
+on the same folds: removing \textbf{lab results costs $-$0.0057 AUC} (the largest loss) and removing \textbf{vitals only $-$0.0006}
+(the smallest), but no table made the model worse, so none was dropped. Every child-table key matched an index stay.
+
+\textbf{How the tables were joined.}
+\begin{enumerate}
+\item Start from \code{index\_encounters} (train and test stays together); left-join \code{patients} on \code{patient\_id} and \code{hospitals} on \code{hospital\_id}.
+\item Aggregate every many-rows table to \textbf{one row per \code{encounter\_id}} (Table~\ref{tab:agg}), then left-join it on \code{encounter\_id},
+      so every stay is kept. A stay with no rows in a table gets missing values, or 0 for counts.
+\item Join \code{prior\_utilization} on \code{patient\_id}, keeping only visits \emph{before} the index admission (none fall after it).
+\item Join \code{diagnoses} to \code{icd10\_lookup} on the repaired ICD-10 code (Section~\ref{sec:quality}); finally split back into train and test.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{How each table was reduced to one row per stay.}
+\label{tab:agg}
+\begin{tabularx}{\textwidth}{P{2.6cm}L}
+\toprule
+Table & Aggregations per \code{encounter\_id} \\
+\midrule
+diagnoses & number of diagnoses; distinct codes; chronic conditions; diagnoses \emph{not} present on admission; count per ICD chapter (16); flags for the 40 most frequent 3-character code groups (chosen on training rows); chapter and code group of the principal diagnosis \\
+procedures & number of procedures; distinct codes \\
+lab\_results & for each of 13 tests: first, last, min, max, mean, count, last $-$ first (trend); total results; results flagged high / low \\
+vitals & for each of HR, SBP, DBP, RR, SpO2, TEMP: mean, min, max, standard deviation, last value, count \\
+medications & orders, distinct drugs and classes; count per drug class (22) and route (4); continued at discharge; unknown continuation; high-risk drugs continued at discharge \\
+unit\_transfers & hours in ED, ward, step-down, ICU; number of unit stays; ICU flag \\
+prior\_utilization & ED / inpatient / outpatient counts in the last 30, 90, 180, 365 days and all-time; days since last inpatient, ED, any visit; visits at the same hospital \\
+discharge\_planning & days to follow-up; home-health referral, medication reconciliation, education (as 1/0); flags for missing follow-up and for having a plan \\
+\bottomrule
+\end{tabularx}
+\end{table}
+From \code{index\_encounters} and \code{patients} I also derived length of stay, admission year/month/weekday/hour, discharge weekday and
+weekend flag, age, and frequency encodings of attending physician, hospital and ZIP3.
+
+% =====================================================================
+\section{Final dataset}
+\textbf{109{,}787 rows} (76{,}975 train + 32{,}812 test), one per \code{encounter\_id}, and \textbf{290 features} (275 numeric, 15 categorical).
+Appendix~\ref{app:columns} groups all 290 columns by source table and construction. The full one-row-per-column list (name, source table,
+how it was created, \% missing) is attached as \code{final\_columns.csv}, which the notebook also regenerates.
+
+% =====================================================================
+\section{Data quality}\label{sec:quality}
+\begin{table}[H]
+\centering\small
+\caption{Problems found in the raw data and how each was handled.}
+\begin{tabularx}{\textwidth}{P{3.0cm}LL}
+\toprule
+Problem & Evidence & Handling \\
+\midrule
+Mixed lab units & Albumin and Hemoglobin in g/L and g/dL; Creatinine in mg/dL and $\mu$mol/L (42{,}578 rows); Glucose in mg/dL and mmol/L (29{,}666) & One unit per test: g/L$\times$0.1; $\mu$mol/L$\div$88.4; mmol/L$\times$18 \\
+Missing units, 10$\times$ typos & 1--5\% of lab rows have no unit; e.g.\ sodium 1450 & Plausible range per test (e.g.\ sodium 100--180); an out-of-range value is rescaled ($\times$0.1, 10, 1/88.4 or 18) only if the result becomes plausible, otherwise set to missing \\
+Temperature scales & TEMP from 35.2 to 101.1 & Values above 50 converted from $^\circ$F to $^\circ$C \\
+Impossible vitals & SpO2 = 0, heart rate = 300 & SpO2 $<$ 50 and HR $>$ 250 set to missing \\
+ICD codes without dot & 27.5\% (\code{E669} vs \code{E66.9}) fail to match the lookup & Dot re-inserted after the 3rd character: 100\% match \\
+Category spelling & \code{MEDICARE} vs \code{Medicare} & Letter case normalised \\
+Placeholder strings & \code{Not Available}, \code{Not Mapped}, \code{?}, \code{Unknown}, sex \code{U} & Treated as missing (own category \code{NA}) \\
+Mixed date formats & ISO; \code{MM/DD/YYYY} (vitals); \code{20-Nov-2021}; \code{YYYYMMDD} & Parsed per table; vitals confirmed month-first \\
+Implausible ages & birth year 1900 & Ages outside 18--110 set to missing \\
+Duplicate rows & 0.1--0.2\% in five tables & Kept: no effect on min/max/first/last; removing them changed nothing \\
+Abnormal flag depends on hospital & At some hospitals 98\% of lab rows carry no H/L flag & Re-flagged all results with reference ranges learned from flagged rows (99.7\% agreement): no CV gain (0.75116 vs 0.75145), so original features kept \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Train/test consistency:} a classifier trained to tell train rows from test rows scored AUC 0.501, so the two sets share one
+distribution and random CV folds are valid.
+
+% =====================================================================
+\section{Missing values}
+\begin{table}[H]
+\centering\small
+\caption{Main missing values, likely cause and treatment.}
+\begin{tabularx}{\textwidth}{P{3.0cm}rLP{3.4cm}}
+\toprule
+Field & Missing & Likely cause (evidence) & Treatment \\
+\midrule
+admission weight & 87\% & Not routinely recorded (77--99\% at every hospital). Weighed patients are readmitted more (12.6\% vs 9.7\%) & Kept missing + \code{has\_weight} flag \\
+attending specialty & 46\% & Source system: about 99\% missing at 5 hospitals, about 0\% at 16 & Category \code{NA} + flag \\
+insurance type & 17\% & Partly source system (one hospital 94\% missing) & Category \code{NA} \\
+follow-up days & 48\% of plans & No follow-up booked; \emph{informative}: 12.0\% readmitted when missing vs 8.6\% & Missing + flag \\
+discharge plan & 11\% of stays & No plan documented & Missing + flag \\
+lab tests (BNP 88\%, lactate 90\%) & varies & Test not ordered; ordering is itself a signal (BNP ordered: 15.5\% vs 9.3\% readmitted) & Left missing; counts = 0 \\
+procedures / prior visits & 83\% / varies & Structural: none happened & Counts = 0 \\
+ZIP3, deprivation, language, marital status & 4--9\% & Evenly spread across hospitals: random-looking & Missing / \code{NA} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Tree models (LightGBM, XGBoost, EBM) handle missing values natively. For scikit-learn models, numeric gaps were filled with the
+training-fold median plus a missing-indicator column.
+
+% =====================================================================
+\section{Preprocessing, leakage control and validation}
+\begin{itemize}
+\item \textbf{Everything ``fitted'' uses training rows only:} frequency encodings and the top-40 diagnosis groups come from training stays;
+      imputers, scalers and one-hot encoders are fitted inside each CV training fold. An early version counted frequencies on train+test;
+      this was found while checking the brief and fixed (CV change $<$ 0.0001). No table contains information from after discharge.
+\item \textbf{Categoricals:} native handling in LightGBM, XGBoost and the EBM; one-hot encoding (rare levels pooled) for scikit-learn models.
+\item \textbf{Stratified $K$-fold CV} (each fold keeps the 10\% positive rate). Comparisons used 5 folds with seed 42 (the same folds for every
+      model); final models use 10 folds. Score = ROC-AUC of the out-of-fold (OOF) predictions; test prediction = average of the fold models.
+\item \textbf{Noise:} a different random seed moves CV by about $\pm$0.0004, a different fold split by about $\pm$0.0005. Smaller differences were
+      treated as ties, and final candidates were scored on several independent fold splits (seeds 42, 7, 2026, 11, 99).
+\item \textbf{Nested checks:} any selection learned from the data (features, stacking weights) was repeated inside each training fold.
+\item The public leaderboard was never used for tuning. Public scores were consistently about 0.006 below CV.
+\end{itemize}
+
+% =====================================================================
+\section{Models}
+\begin{table}[H]
+\centering\footnotesize
+\caption{All models compared (same 290 features; CV = out-of-fold ROC-AUC).}
+\label{tab:models}
+\begin{tabularx}{\textwidth}{P{3.1cm}LP{4.6cm}r}
+\toprule
+Model & Key hyperparameters & How tuned & CV AUC \\
+\midrule
+\textbf{Final blend} & LightGBM + XGBoost + EBM, rank average 1:1:2 & weights fixed in advance & \textbf{0.7527} \\
+LightGBM & 4 leaves, learning rate 0.02, feature fraction 0.3, min child 300, L2 20, early stopping; 3 seeds & leaves 2--31; feature fraction 0.15--0.5; regularisation & 0.7517 \\
+XGBoost & depth 2, learning rate 0.02, column sample 0.3, min child weight 20, L2 5 & depth 2 vs 3; column sample 0.3 vs 0.5 & 0.7515 \\
+Explainable Boosting Machine & 10 interactions, 8 bags, learning rate 0.02 & 10 vs 25 interactions (25: 0.7509) & 0.7512 \\
+HistGradientBoosting & 4 leaves, learning rate 0.03, L2 20 & --- & 0.7497 \\
+CatBoost & depth 4, learning rate 0.015, raw IDs as native categoricals & depth 4/6/8, $\pm$ IDs, learning rate & 0.7477 \\
+Spline logistic regression & 5-knot splines, C = 0.02 & two feature sets & 0.7470 \\
+Logistic regression & C = 0.05, balanced weights & --- & 0.7463 \\
+AdaBoost & 800 stumps, learning rate 0.3 & (300, 0.5): 0.7396; (800, 0.3): 0.7407 & 0.7407 \\
+Neural network (MLP) & 256--128, dropout 0.5, AdamW, 10 seeds & width, dropout, learning rate, decay & 0.7393 \\
+Random forest & 400 trees, min leaf 20, max features 0.2 & --- & 0.7295 \\
+K-nearest neighbours & $k$ = 1500, PCA to 40 dims & $k$: 50/150/400/800/1500 $\rightarrow$ .683/.703/.711/.714/.715 & 0.7154 \\
+Naive Bayes & var\_smoothing 0.1 & $10^{-9}$/$10^{-3}$/0.1/0.3/1 $\rightarrow$ .652/.678/.701/.696/.694 & 0.7007 \\
+Decision tree & depth 6, min leaf 200 & depth 4/6/8/10 $\rightarrow$ .687/.697/.694/.688 & 0.6966 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\vspace{-2pt}{\footnotesize LightGBM, XGBoost and EBM: means of 3 fold splits of 10-fold CV. HistGradientBoosting: 2-split mean. MLP: honest early stopping
+(Section~\ref{sec:discussion}). Others: 5-fold, split 42.}
+
+\textbf{Key tuning result: very shallow trees.} With everything else fixed, LightGBM's CV rose as the trees got \emph{smaller}:
+31 leaves 0.7486 $\rightarrow$ 15: 0.7501 $\rightarrow$ 7: 0.7513 $\rightarrow$ \textbf{4: 0.7517} (3: 0.7517, 2: 0.7513).
+The readmission signal is mostly \textbf{additive}, a sum of separate per-feature effects, so trees with 2--3 splits generalise best.
+This is also why plain logistic regression is close to boosting, and why AdaBoost with one-split stumps is the best classic course model.
+
+\textbf{Tested and rejected} (CV change against the model they extended): 99 extra clinical features, incl.\ LACE/HOSPITAL scores and all
+82 ICD flags (0.7455 vs 0.7486); target encoding ($-$0.0003); feature selection by null importance (looked like $+$0.0012, but a nested check
+gave $+$0.0001: selection bias); consistent lab flags ($-$0.0003); a learned stacking meta-model (equal to plain averaging); seven extra
+LightGBM/XGBoost variants, CatBoost and the course models as extra blend members (none helped).
+
+\textbf{My three final submissions} differ in how the same strong models are combined:
+\begin{table}[H]
+\centering\footnotesize
+\caption{The three submissions selected for final evaluation.}
+\label{tab:final3}
+\begin{tabularx}{\textwidth}{P{2.4cm}Lccc}
+\toprule
+Submission & Recipe & CV & Public & Private \\
+\midrule
+\code{ebm\_heavy\_3split} & LightGBM + XGBoost + EBM, rank average 1:1:2; 10-fold; fold splits 42, 7, 2026 (CV 0.75303, 0.75276, 0.75232) & 0.7527 & \textbf{0.74674} & \textbf{0.75624} \\
+\code{stack5\_core6} & Logistic-regression meta-model (C = 0.1, on standardised logits) over 6 boosters: LightGBM, XGBoost, EBM + CatBoost, HistGradientBoosting, AdaBoost; nested CV; 5 fold splits & 0.7527 & 0.74657 & 0.75619 \\
+\code{blend5} & LightGBM + XGBoost + EBM, equal-weight rank average; 10-fold; 5 fold splits (150 models) & 0.7528 & 0.74644 & 0.75601 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Blend formula.} For fold split $s$ with test predictions $p^{(m)}_s$ and normalised ranks $r(p)=\text{rank}(p)/n$:
+$\hat y_s=\sum_m w_m\, r(p^{(m)}_s)/\sum_m w_m$; the submission is the mean of $\hat y_s$ over splits. Ranks are used because AUC depends
+only on ordering, and they put differently scaled models on one scale.
+
+% =====================================================================
+\section{Results and discussion}\label{sec:discussion}
+\textbf{Final score.} Public leaderboard \textbf{0.74674} (rank 135 of 244). Private leaderboard, which decides the competition:
+\textbf{0.75624} (rank 148 of 244; winner 0.75914).
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Progress of key submissions.}
+\begin{tabular}{llccc}
+\toprule
+Date & Submission & CV & Public & Private \\
+\midrule
+26 Oct & Logistic regression & 0.7463 & 0.74133 & 0.75179 \\
+26 Oct & LightGBM, 31 leaves & 0.7488 & 0.74300 & 0.75316 \\
+27 Oct & LightGBM, 4 leaves & 0.7517 & 0.74481 & 0.75511 \\
+28 Oct & Blend LightGBM + XGBoost + EBM (10-fold, 1 split) & 0.7531 & 0.74630 & 0.75610 \\
+\textbf{5 Nov} & \textbf{\code{ebm\_heavy\_3split} (final)} & \textbf{0.7527} & \textbf{0.74674} & \textbf{0.75624} \\
+8 Nov & \code{stack5\_core6} / \code{blend5} (final) & 0.7527 / 0.7528 & 0.74657 / 0.74644 & 0.75619 / 0.75601 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Why this model performed best.} (1) \emph{Shallow, regularised boosting}: risk here is mostly a sum of separate effects (creatinine,
+heart failure, number of chronic conditions, age, prior ED and inpatient use, discharge destination, oxygen saturation), which very small
+trees capture without memorising noise (largest single gain, $+$0.003). (2) \emph{Blending models with different errors}: LightGBM and XGBoost
+are almost redundant (rank correlation 0.995), but the EBM learns one smooth curve per feature and differs more (0.974); adding it improved CV by
+about 0.001 on every fold split. The three final submissions ended within 0.0002 of each other on the private leaderboard, as CV predicted.
+
+\textbf{Lessons and mistakes caught.}
+\begin{itemize}
+\item \emph{Lucky fold split:} 10-fold training looked $+$0.0006 to $+$0.0011 better on one split, but repeated splits showed most of it was luck.
+      From then on, decisions used several splits.
+\item \emph{Early stopping on the scored fold:} the MLP chose its best epoch on the fold it was scored on, which inflated its value to the blend
+      ($+$0.0005), while every MLP blend scored lower on public. With early stopping on a separate slice, the MLP fell from 0.7425 to 0.7393 and
+      its gain vanished, so it was left out. Ironically, MLP blends were marginally higher on private (0.75639 vs 0.75624), a gap below the noise.
+\item \emph{Selection bias and feature quantity:} selection tuned on all rows only looked helpful, and clinically sensible extra features mostly
+      re-expressed information the trees already had.
+\end{itemize}
+
+\textbf{Next steps.} Use repeated CV and an inner early-stopping slice from the start; test interactions a clinician would expect
+(e.g.\ medications vs kidney function) instead of generic feature batches.
+
+% =====================================================================
+\section{Reproducibility}\label{sec:repro}
+\textbf{Code.} \code{readmission\_pipeline.ipynb} runs from the raw CSVs to the \code{ebm\_heavy\_3split} submission: table joins, cleaning
+and feature engineering exactly as used in the competition, \code{final\_columns.csv}, the three models and the blend. It finds the data
+on Kaggle (\code{/kaggle/input/...}) or in a local \code{data/} folder.
+\textbf{Environment:} Python 3.13.9, pandas 3.1.0, numpy 2.5.4, scipy 1.18.1, scikit-learn 1.9.1, lightgbm 4.7.0, xgboost 3.4.1,
+interpret 0.7.8 (EBM), catboost 1.2.10 (only for \code{stack5\_core6}); Apple M4 (10 cores), 16 GB RAM; about 1.5 hours.
+\textbf{Steps:} (1) \code{pip install -r requirements.txt} and put the competition CSVs in \code{data/};
+(2) run all cells (\code{FOLD\_SPLITS = [42, 7, 2026]}, \code{N\_FOLDS = 10}, weights 1:1:2);
+(3) expect blend CV 0.75303, 0.75276, 0.75232 per split and a \code{submission.csv}. All seeds are fixed
+(fold splits 42, 7, 2026; LightGBM seeds 42, 1, 2; XGBoost and EBM 42). Small floating-point differences are possible with other library versions.
+
+\textbf{Other two final submissions.} \code{blend5}: same notebook with \code{FOLD\_SPLITS = [42, 7, 2026, 11, 99]} and equal weights.
+\code{stack5\_core6}: additionally train CatBoost (depth 3, learning rate 0.03, L2 10, rsm 0.3), HistGradientBoosting (4 leaves, learning rate 0.03,
+L2 20, min leaf 300) and AdaBoost (300 stumps, learning rate 0.5) with 5-fold CV per split, then combine all six with a meta-model:
+\begin{lstlisting}[language=Python]
+# per fold split: F = OOF predictions of the 6 boosters, Ft = their test predictions
+meta = make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=3000))
+meta.fit(logit(clip(F)), y)                      # its CV is checked with a nested 5-fold
+split_pred = rank(meta.predict_proba(logit(clip(Ft)))[:, 1])   # submission = mean over 5 splits
+\end{lstlisting}
+
+% =====================================================================
+\appendix
+\section{All 290 columns, grouped}\label{app:columns}
+{\footnotesize
+\begin{tabularx}{\textwidth}{P{2.5cm}rL}
+\toprule
+Source & \# & Columns and how they were created \\
+\midrule
+index\_encounters & 18 & raw: \code{hospital\_id}, \code{admission\_type}, \code{admission\_source}, \code{service\_line}, \code{discharge\_disposition}, \code{attending\_specialty}, \code{admit\_weight\_kg}; derived: \code{los\_days} (discharge $-$ admission, days), \code{admit\_year}, \code{admit\_month}, \code{admit\_dow}, \code{admit\_hour}, \code{discharge\_dow}, \code{discharge\_weekend}; train-only frequency counts \code{attending\_freq}, \code{hospital\_freq}; flags \code{has\_weight}, \code{has\_attending\_specialty} \\
+patients & 8 & \code{sex}, \code{race\_ethnicity}, \code{language}, \code{marital\_status}, \code{insurance\_type} (cleaned categoricals), \code{zip3}, \code{deprivation\_index}, \code{zip3\_freq} (train-only count) \\
+patients + encounters & 1 & \code{age} = admission year $-$ birth year (outside 18--110 $\rightarrow$ missing) \\
+hospitals & 4 & \code{bed\_size}, \code{teaching\_flag}, \code{urban\_rural}, \code{ownership} \\
+diagnoses & 44 & \code{dx\_n}, \code{dx\_unique}, \code{dx\_poa\_n} (not present on admission); \code{primary\_cat3} (principal code group); 40 flags \code{dx3\_<G>} = 1 if any diagnosis is in group G, for G $\in$ A41, C79, C80, D64, E03, E11, E66, E78, E87, F17, F32, G47, G89, I10, I21, I25, I48, I50, J44, J45, K21, K59, K85, K92, L03, L89, M10, N18, N39, R06, R07, R10, R41, R42, R55, W19, Z72, Z79, Z86, Z91 \\
+diagnoses + lookup & 19 & \code{dx\_chronic\_n}, \code{dx\_unmapped}, \code{primary\_chapter}; 16 counts \code{dxch\_<C>} per ICD chapter C: Blood\_Neoplasms, Circulatory, Digestive, Endocrine\_metabolic, External\_causes, Genitourinary, Health\_status\_services, Infectious\_diseases, Injury, Mental\_behavioral, Musculoskeletal, Neoplasms, Nervous\_system, Respiratory, Skin, Symptoms\_signs \\
+procedures & 2 & \code{proc\_n}, \code{proc\_unique} \\
+lab\_results & 94 & 91 = \code{lab\_<T>\_<S>} for 13 tests T (Albumin, Bnp, Bun, Creatinine, Glucose, Hba1C, Hemoglobin, Inr, Lactate, Potassium, Sodium, Troponin\_I, Wbc; harmonised units) $\times$ 7 statistics S (first, last, min, max, mean, n, delta = last $-$ first); plus \code{lab\_n\_total}, \code{lab\_abn\_H}, \code{lab\_abn\_L} \\
+vitals & 36 & \code{vit\_<V>\_<S>} for V $\in$ DBP, HR, RR, SBP, SPO2, TEMP (cleaned) $\times$ S $\in$ mean, min, max, std, last, n \\
+medications & 33 & \code{med\_n}, \code{med\_unique}, \code{med\_classes}, \code{med\_cont\_n}, \code{med\_cont\_missing}, \code{med\_discharge\_n}, \code{med\_high\_risk\_discharge}; 4 route counts \code{medr\_<R>} (INH, IV, PO, SC); 22 class counts \code{medc\_<K>}: ACE\_ARB, ANALGESIC, ANTIBIOTIC, ANTICOAGULANT, ANTIDIABETIC\_ORAL, ANTIEMETIC, ANTIPLATELET, ANTIPSYCHOTIC, BENZODIAZEPINE, BETA\_BLOCKER, BRONCHODILATOR, CCB, CORTICOSTEROID, ELECTROLYTE, INSULIN, LOOP\_DIURETIC, OPIOID, PPI, SSRI, STATIN, SUPPLEMENT, THYROID \\
+unit\_transfers & 6 & \code{unit\_hrs\_<U>} for U $\in$ ED, ICU, STEPDOWN, WARD (hours); \code{unit\_n\_transfers}, \code{unit\_icu\_flag} \\
+discharge\_planning & 6 & \code{dp\_followup\_scheduled\_days}, \code{dp\_home\_health\_referral}, \code{dp\_med\_reconciliation\_done}, \code{dp\_education\_done}, \code{dp\_followup\_missing}, \code{dp\_has\_plan} \\
+prior\_utilization & 19 & 15 counts \code{prior\_<W>\_<T>} for W $\in$ 30d, 90d, 180d, 365d, alld and T $\in$ ED, IP, OP; \code{prior\_days\_since\_last\_IP/ED/any}; \code{prior\_same\_hosp} \\
+\midrule
+\textbf{Total} & \textbf{290} & 275 numeric, 15 categorical; per-column details and \% missing in \code{final\_columns.csv} \\
+\bottomrule
+\end{tabularx}}
+
+% =====================================================================
+\section{AI Disclosure}
+% NOTE TO SELF: check every statement in this appendix and edit it so it describes exactly what I did.
+\textbf{Tools.} I used \textbf{Claude Code} (Anthropic, Claude Opus model), an agentic coding assistant running in VS Code on my laptop with
+access to my project folder and terminal. I did not use other AI tools for this project.
+
+\textbf{How we divided the work.} I directed the project and the assistant did most of the coding. I set the goals, decided which
+approaches and experiments to pursue, checked the work against the course requirements, and made the key decisions. The assistant
+implemented my instructions, proposed technical options (for example the shallow-tree settings and the EBM), wrote and ran the Python code,
+and reported results back to me.
+
+\textbf{What I used it for.} Writing and running the code for EDA, data-quality checks, cleaning and feature engineering; implementing and
+tuning the models I asked for (about 40 experiment folders: course models, boosting, stacking, a neural network); analysing results;
+uploading submissions with the Kaggle command-line tool (in the last days through a background script that built and uploaded candidates
+automatically); and drafting this report and the notebook, which I reviewed.
+
+\textbf{Representative prompts} (lightly edited for spelling):
+\begin{enumerate}
+\item \emph{``Run different algorithms, perform all EDA and data cleaning, and make a proper report of which algorithm gave which score. Put every approach in a separate folder so that I can see the code and explain it.''}
+\item \emph{``Keep improving: try different approaches, such as checking variances to decide whether each feature should be kept or not.''}
+\item \emph{``Let's try a boosting algorithm with stacking, where all of the algorithms in the stack are boosting algorithms. See the results first, and upload only if the results are good.''}
+\end{enumerate}
+
+\textbf{My own contribution, and what I checked.}
+\begin{itemize}
+\item \emph{Direction and experiments:} I asked for the comparison of course models and for the specific directions that followed: feature
+      selection by variance and importance, stacking, an all-boosting stack, a fully tuned CatBoost and gradient boosting. I also asked for
+      every approach to be kept in its own folder so that I could follow and explain it.
+\item \emph{Requirements:} I gave the assistant the course brief and the instructor's announcements and had it check the pipeline against every
+      requirement. This caught that some encoders had been fitted on train and test together, which was then fixed, and made sure that the
+      course models, the report sections and the column list were covered.
+\item \emph{Questioning results:} when public scores disagreed with cross-validation, I asked whether submissions were worth making before
+      uploading. Investigating this helped expose the neural network's inflated CV.
+\item \emph{Decisions:} I decided how to use the daily upload limit and when to stop, and I selected the three final submissions on Kaggle
+      (Table~\ref{tab:final3}).
+\end{itemize}
+
+\textbf{Level of automation.} The workflow was \textbf{largely agentic but directed by me}: I gave goals and decisions in plain language, and the
+assistant planned the experiments within them, wrote and ran the code, ran long jobs in the background and reported back for my review.
+The assistant also made mistakes, most of which were caught and corrected along the way (the encoder leak, the lucky fold split, the
+MLP early-stopping bias). The main lesson I took away is to insist on repeated, honest validation before trusting any improvement.
+
+\end{document}
