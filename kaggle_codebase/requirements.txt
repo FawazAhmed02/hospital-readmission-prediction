@@ -1,0 +1,11 @@
+pandas
+numpy
+scipy
+pyarrow
+scikit-learn
+lightgbm
+xgboost
+interpret-core
+# only needed for the experiment scripts in the numbered folders (not for the final notebook):
+catboost
+torch
