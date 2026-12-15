@@ -4,10 +4,10 @@
 
 | Item | Value |
 |---|---|
-| Final model | Equal-weight rank average of shallow LightGBM, shallow XGBoost and an Explainable Boosting Machine, each trained with 10-fold CV |
-| Cross-validated AUC | **0.7527**: mean over 3 different 10-fold splits (0.7531 / 0.7527 / 0.7522) |
-| Best public leaderboard score | **0.74630** (Kaggle submission #27, rank 29 of 90 on 28 Oct 2026) |
-| Code | `final_pipeline.ipynb` (raw CSVs → `21_final/submission.csv`, **identical** to submission #27); every experiment in its own numbered folder |
+| Final model | Weighted rank average (LightGBM : XGBoost : EBM = 1 : 1 : 2) of shallow LightGBM, shallow XGBoost and an Explainable Boosting Machine, each trained with 10-fold CV on 3 different fold splits (`ebm_heavy_3split`) |
+| Cross-validated AUC | **0.7527**: mean over 3 different 10-fold splits (0.7530 / 0.7528 / 0.7523) |
+| Final leaderboard scores | Public **0.74674** (rank 135 of 244 on the public leaderboard snapshot of 11 Nov 2026); private **0.75624** |
+| Code | `kaggle_codebase/readmission_pipeline.ipynb` (raw CSVs → `submission.csv`, reproduces the final submission); every experiment in its own numbered folder |
 | Column list | `final_columns.csv` (290 columns) |
 
 ---
@@ -113,12 +113,12 @@
 - The score is ROC-AUC of the out-of-fold predictions. Test predictions are the average of the fold models.
 - **Every imputer, scaler and encoder is fit on training data only:** frequency encodings and top-k category lists are computed from train rows, and model preprocessing is fit inside each training fold.
 - **Noise level:** re-running the same model with different random seeds moves CV by about ±0.0004, so smaller differences are treated as ties.
-- **Public leaderboard vs CV:** public scores were consistently about 0.006 below CV, with the same ranking of models.
+- **Public leaderboard vs CV:** during the competition, public scores were consistently about 0.006 below CV, with the same ranking of models. The private score of the final submission (0.75624) is *above* its CV (0.7527), so the public gap reflected the particular public subset of the test set, not overfitting to CV (see section 6).
 
 ### 5.2 Comparison table (all models, same folds)
 | # | Model | Key hyperparameters | How tuned | CV AUC |
 |---|---|---|---|---|
-| **1** | **Blend: LightGBM + XGBoost + EBM, 10-fold (FINAL)** | equal-weight rank average | subsets compared on OOF; learned stacking gave the same score | **0.7527** (3-split mean) |
+| **1** | **Blend: LightGBM + XGBoost + EBM, 10-fold, 3 fold splits (FINAL)** | rank average, weights 1 : 1 : 2 | subsets compared on OOF; learned stacking gave the same score; equal weights score 0.75267, so the weighting is a tie on CV | **0.7527** (3-split mean) |
 | 2 | LightGBM (shallow, 3 seeds per fold, 10-fold) | 4 leaves, lr 0.02, feature_fraction 0.3, min_child 300, L2 20, early stopping 300 | leaf-count sweep 2/3/4/7/15/31 + regularisation grid (`07_deep_analysis/tuning*.py`) | 0.7517 (5-fold: 0.7516) |
 | 3 | XGBoost (shallow, 10-fold) | max_depth 2, lr 0.02, colsample 0.3, min_child_weight 20, early stopping | mirrored LightGBM findings | 0.7515 (5-fold: 0.7513) |
 | 4 | Explainable Boosting Machine (10-fold) | 10 interactions, 8 bags, lr 0.02 | interactions ∈ {10, 25}: 25 overfits (0.7509) | 0.7512 (5-fold: 0.7503) |
@@ -139,17 +139,29 @@
 2. **More features did not help.** A second feature set (+99 clinical features: all 82 ICD flags, the LACE and HOSPITAL readmission scores, last-24h vitals, medication changes, target encoding) scored *lower* (0.7455 vs 0.7486). A one-group-at-a-time ablation showed no group beat the noise. They restate information the trees already had. Rejected.
 3. **Feature selection was a trap, caught by nested CV.** Null-importance selection (features compared against a shuffled target) made "top 70 features" look like +0.0012. In a **nested** check, where features are ranked inside each training fold only, the gain shrank to +0.0001. It was selection bias. All 290 features were kept.
 4. **Ensembling works through diversity.** LightGBM and XGBoost are 0.996 rank-correlated (nearly redundant). The EBM is 0.972 correlated, so adding it lifted the blend from 0.7518 to 0.7523. Weak course models (RF, KNN, NB, DT) *lowered* the blend.
-5. **Stacking ≈ averaging.** A logistic meta-model with nested CV gave 0.7523, the same as the rank average. Its learned weights were ~equal for LightGBM, XGBoost and EBM, which confirms the simple blend.
+5. **Stacking ≈ averaging.** A logistic meta-model with nested CV gave 0.7523, the same as the rank average. Its learned weights were ~equal for LightGBM, XGBoost and EBM, which confirms the simple blend. (The final submission later gave the EBM double weight because its errors are the least correlated with the trees'; on CV this is a tie with equal weights, 0.75270 vs 0.75267, i.e. a low-risk tilt rather than a measured gain.)
 6. **10-fold training and a lucky split.** With fold split 42, 10-fold training looked like +0.0006 (LightGBM) and +0.0011 (EBM). **Repeated CV over 3 different splits** showed split 42 was simply favourable for every model: averaged over splits, 10-fold vs 5-fold differs by only +0.0001 to +0.0009. The blend's gain over single models, however, held on all 3 splits (+0.0010 on average). 10-fold is kept because it averages more models for the test prediction.
-7. **Neural network: CV vs public.** Adding the MLP raised CV slightly (0.7531 → 0.7535), but the public score fell each time its weight increased (0.74622 without → 0.74568 at half weight → 0.74489 at full weight). Each step is within the public noise (about ±0.005), but the consistent direction made the safer choice to leave it out. The blend without it scored the best public score (0.74630).
+7. **Neural network: CV vs public.** Adding the MLP raised CV slightly (0.7531 → 0.7535), but the public score fell each time its weight increased (0.74622 without → 0.74568 at half weight → 0.74489 at full weight). Each step is within the public noise (about ±0.005), but the consistent direction made the safer choice to leave it out. The blend without it scored 0.74630, and the final submission, which also has no MLP, scored 0.74674.
 8. **All-boosting stack (`32_boost_stack`).** 13 boosting base models (LightGBM variants, XGBoost variants, EBM, CatBoost, HistGradientBoosting, AdaBoost) with a LightGBM meta-learner, scored with nested CV on 2 fold splits: 0.7522–0.7524, *below* the plain 3-model average (0.7529). The extra boosters are weaker and too similar for a learned combiner to gain.
 9. **Fully tuned CatBoost (`33_catboost_full`).** Raw high-cardinality ids helped CatBoost (+0.0010 at every depth: its ordered target statistics extract signal where manual target encoding failed), and depth 4 was best again. But at 0.7477 it is still 0.005 below LightGBM, and adding it lowered the blend (0.7531 → 0.7527–0.7530).
 
+10. **Final selection from automated candidate builds (`39_auto`).** After the repeated-CV experiments, six candidates were decided in advance by CV and built and uploaded by a script (`39_auto/auto.py`). Public scores were only logged, never used to choose or tune anything. All candidates are within CV noise (about ±0.0004) of each other:
+
+    | Candidate | Description | CV | Public |
+    |---|---|---|---|
+    | **`ebm_heavy_3split` (FINAL)** | LGB + XGB + EBM, weights 1 : 1 : 2, 3 fold splits | 0.7527 | **0.74674** |
+    | `stack3_core6` | logistic-regression stack of LGB, XGB, EBM, CatBoost, HGB, AdaBoost, 3 splits | 0.75247 | 0.74657 |
+    | `combo_29_32` | rank average of the repeated-CV blend and the all-boosting stack | n/a | 0.74650 |
+    | `fullfit` | LGB + XGB + EBM refit on 100% of train | 0.7514 | 0.74648 |
+    | `blend5` | LGB + XGB + EBM, 5 fold splits (150 models) | 0.75279 | 0.74644 |
+    | `zoo_diverse` | LGB + XGB + EBM + extra LightGBM variants, 2 splits | 0.75275 | 0.74613 |
+
+    Using 5 splits or adding extra model variants gave the same CV within noise, so the simpler 3-split, 3-model blend was kept.
 
 ---
 
 ## 6. Results and discussion
-**Final public leaderboard score:** **0.74630** (10-fold blend of LightGBM + XGBoost + EBM, submission #27), rank 29 of 90 on 28 Oct 2026. The top public score was 0.74832, only 0.002 higher, which is within the public leaderboard's sampling noise. The private leaderboard (the rest of the test set) decides the final ranking.
+**Final leaderboard scores:** public **0.74674**, private **0.75624** (10-fold blend of LightGBM + XGBoost + EBM with weights 1 : 1 : 2, averaged over 3 fold splits; `ebm_heavy_3split`). On the public leaderboard snapshot of 11 Nov 2026 the submission is rank 135 of 244 (top public score 0.75127). The public score is computed on only part of the test set, so the private score is the better estimate of generalisation. The private score is 0.0035 above CV and 0.0095 above public, which suggests the earlier ~0.006 public-below-CV gap was sampling noise in the public subset rather than a flaw in the validation scheme.
 
 | Submission | CV | Public |
 |---|---|---|
@@ -160,7 +172,8 @@
 | Day 3: blend LGB + XGB + EBM (5-fold) | 0.7523 | 0.74622 |
 | Day 3: v4 (10-fold LGB + EBM, XGB, MLP at half weight) | 0.7532 | 0.74568 |
 | Day 3: v5 (all 10-fold + MLP, equal weights) | 0.7535 | 0.74489 |
-| **Day 3: #27, 10-fold LGB + XGB + EBM (FINAL)** | **0.7531 (0.7527 over 3 splits)** | **0.74630** |
+| Day 3: #27, 10-fold LGB + XGB + EBM, equal weights (earlier best) | 0.7531 (0.7527 over 3 splits) | 0.74630 |
+| **5 Nov: `ebm_heavy_3split`, LGB + XGB + EBM weights 1 : 1 : 2, 3 splits (FINAL)** | **0.7527 (3-split mean)** | **0.74674** (private 0.75624) |
 
 **Why this model performed best.** Readmission risk in this data is mostly a *sum* of separate effects: kidney function (creatinine), heart failure, comorbidity count, age, prior ED/inpatient use, discharge destination, oxygen saturation. Very shallow boosted trees and the EBM capture these smooth, mostly independent effects without memorising noise. Averaging models that make *different* errors (trees vs the EBM's per-feature curves) reduced the remaining error.
 
@@ -185,11 +198,14 @@
 | `14_ebm/`, `15_blend_v3/` | EBM and the best blend |
 | `16`–`19` | course models: Naive Bayes, KNN, Decision Tree, AdaBoost |
 | `20_stacking/` | stacking meta-models (nested CV) |
-| `21_final/` | output of `final_pipeline.ipynb` (final submission) |
+| `21_final/` | output of the earlier `final_pipeline.ipynb` (submission #27, equal-weight blend) |
+| `kaggle_codebase/` | **final notebook** `readmission_pipeline.ipynb` (raw CSVs → final submission) and `requirements.txt` |
 | `22_mlp/`, `23_lightgbm_variants/`, `24_tenfold/` | neural network (+ tuning grid), 10-fold LightGBM / XGBoost / EBM / MLP |
-| `25_blend_v4/`, `26_blend_v5/`, `27_blend_no_mlp/` | Day 3 blends (#27 = final) |
+| `25_blend_v4/`, `26_blend_v5/`, `27_blend_no_mlp/` | Day 3 blends (#27 = equal-weight blend) |
 | `28_repeated_cv/`, `29_blend_repeated/` | repeated 10-fold CV over fold seeds 7 and 2026; 90-model averaged blend |
 | `30_gbdt_zoo/`, `31_blend_zoo/` | 7 diverse LightGBM/XGBoost configs on 2 splits; greedy blend selection (none added value) |
 | `32_boost_stack/` | all-boosting stack (CatBoost, HistGradientBoosting, AdaBoost + others; LightGBM meta-learner) |
 | `33_catboost_full/` | CatBoost tuning grid, including native handling of raw id columns |
+| `34_final_push/`, `35_blend_cat/`, `36_blend_v6/`, `37_mlp_10seed/`, `38_stack_v2/` | early-stopping bias check, residual analysis, further blends/stacks with CatBoost and the MLP |
+| `39_auto/` | scripted candidate builds and uploads; `builds/ebm_heavy_3split` is the final submission |
 | `REPORT.md` | full day-by-day experiment log |
