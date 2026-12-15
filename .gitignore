@@ -1,0 +1,46 @@
+# ---- secrets (Kaggle API token lives here) ----
+.env
+*.env
+kaggle.json
+
+# ---- environments / caches ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+catboost_info/
+.DS_Store
+
+# ---- competition data (not redistributable; download from Kaggle) ----
+data/
+*.zip
+
+# ---- generated artefacts (re-create by running the pipeline) ----
+*.parquet
+*.npy
+submission*.csv
+lb/
+lb2/
+lb3/
+outputs/
+*.log
+log*.txt
+
+# ---- experiment run state / byproducts ----
+39_auto/state.json
+39_auto/queue.jsonl
+39_auto/auto_log.txt
+39_auto/auto_stdout.txt
+39_auto/builds/
+
+# ---- duplicates, superseded drafts, course/competition material ----
+final_pipeline.ipynb
+Challenge 1.pdf
+competition_pages.*
+
+# ---- LaTeX build files ----
+*.aux
+*.out
+*.toc
+*.synctex.gz
